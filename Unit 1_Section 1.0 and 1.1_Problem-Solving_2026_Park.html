@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1_Section 1.0 and 1.1_Problem-Solving_2026_Park — Interactive Algebra Learning</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #070a13;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .math-serif {
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+    }
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      padding: 0 4px;
+      line-height: 1.05;
+    }
+    .fraction .top {
+      border-bottom: 2px solid currentColor;
+      padding-bottom: 2px;
+    }
+    .fraction .bottom {
+      padding-top: 2px;
+    }
+    .scaffold-btn.active {
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.45);
+      border-color: rgba(129, 140, 248, 0.9) !important;
+      transform: translateY(-1px);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.6);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070a13] text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Navigation & Branding Header -->
+  <header class="w-full bg-slate-950/90 border-b border-slate-800/80 backdrop-blur-md sticky top-0 z-40 px-4 py-3 md:px-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand & Course Tag -->
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <span class="font-black text-white text-base">∑</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base md:text-lg font-extrabold tracking-tight text-white">Unit 1_Section 1.0 and 1.1_Problem-Solving_2026_Park</h1>
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 hidden sm:inline-block">4-Level Hint System</span>
+          </div>
+          <p class="text-xs text-slate-400">M090 Introductory Algebra • Differentiated Scaffolding Workshop</p>
+        </div>
+      </div>
+
+      <!-- Quick Controls & Progress Summary -->
+      <div class="flex items-center space-x-3 text-xs">
+        
+        <!-- Progress Counter -->
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 flex items-center space-x-2">
+          <span class="text-slate-400">Mastery:</span>
+          <span id="masteryScore" class="font-mono font-bold text-emerald-400">0 / 10</span>
+          <div class="w-16 bg-slate-800 h-1.5 rounded-full overflow-hidden hidden md:block">
+            <div id="masteryBar" class="bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+          </div>
+        </div>
+
+        <!-- Voice Toggle Button -->
+        <button id="voiceNarrateBtn" class="bg-purple-950/40 hover:bg-purple-900/50 text-purple-300 border border-purple-800/60 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition font-semibold" title="Lady's Voice Narration">
+          <svg class="w-4 h-4 text-purple-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"/></svg>
+          <span class="hidden sm:inline">Lady's Voice</span>
+        </button>
+
+        <!-- Scratchpad Toggle -->
+        <button id="scratchpadBtn" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition font-medium">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          <span class="hidden sm:inline">Scratchpad</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="max-w-7xl w-full mx-auto p-3 md:p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- LEFT SIDEBAR: Problem Explorer & Mastery Tracker (4 cols on lg) -->
+    <aside class="lg:col-span-4 bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col space-y-3.5 shadow-xl">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+          <span>Problem Navigator</span>
+          <span class="px-2 py-0.5 rounded-md bg-indigo-950 text-indigo-400 text-[10px] font-mono border border-indigo-800/50">10 Exercises</span>
+        </h2>
+        <span class="text-[11px] text-slate-400 italic">Click to solve</span>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="grid grid-cols-3 gap-1 p-1 bg-slate-950 rounded-xl text-[11px] font-medium text-slate-400">
+        <button class="filter-tab active py-1 rounded-lg text-white bg-slate-800 transition text-center" data-filter="all">All</button>
+        <button class="filter-tab py-1 rounded-lg hover:text-white transition text-center" data-filter="arithmetic">Board Work</button>
+        <button class="filter-tab py-1 rounded-lg hover:text-white transition text-center" data-filter="algebra">Sec 1.1</button>
+      </div>
+
+      <!-- Problem List Items Container -->
+      <div id="problemList" class="flex-1 overflow-y-auto custom-scrollbar space-y-2 pr-1 max-h-[620px]">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Encouragement Banner -->
+      <div class="p-3 bg-gradient-to-br from-indigo-950/40 to-slate-950 border border-indigo-900/40 rounded-xl text-xs space-y-1">
+        <div class="flex items-center gap-1.5 text-amber-400 font-bold">
+          <span>🌿 Math Anxiety Support:</span>
+        </div>
+        <p class="text-slate-300 text-[11px] leading-relaxed">
+          "Making mistakes is a learning process. Choose any level from 4 Hints up to Complete Solution whenever you need a boost!"
+        </p>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE: Interactive Problem Solving & Scaffolding Station (8 cols on lg) -->
+    <section class="lg:col-span-8 flex flex-col space-y-4">
+      
+      <!-- Problem Display Banner Card -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 md:p-6 shadow-xl relative overflow-hidden">
+        
+        <!-- Header Tags -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+          <div class="flex items-center space-x-2">
+            <span id="activeProblemNumber" class="text-xs font-black px-2.5 py-1 rounded-lg bg-indigo-950 text-indigo-300 border border-indigo-800/60 font-mono">
+              Problem 1 of 10
+            </span>
+            <span id="activeProblemCategory" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
+              Board Work #3
+            </span>
+          </div>
+
+          <!-- Problem Nav Buttons -->
+          <div class="flex items-center space-x-1.5">
+            <button id="prevProbBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Previous Exercise">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            </button>
+            <button id="nextProbBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Next Exercise">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem Prompt & Statement -->
+        <div class="py-6 text-center">
+          <p id="activeProblemTitle" class="text-xs md:text-sm font-medium text-slate-400 mb-2">
+            Perform the subtraction and express your answer in simplest terms:
+          </p>
+          <div id="activeProblemMath" class="math-serif text-3xl md:text-5xl font-bold text-white py-2 tracking-wide">
+            <!-- Dynamically populated without any LaTeX syntax -->
+          </div>
+        </div>
+
+        <!-- Interactive Self-Check Area (Try It First!) -->
+        <div class="p-4 bg-slate-950/80 rounded-xl border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span>✍️ Try It By Yourself:</span>
+            </span>
+            <span class="text-slate-400">Type your answer below or choose help</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="studentAnswerInput" placeholder="Enter answer (e.g. 1/3, 4/441, 4, 1/2x - 14)" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono">
+            <button id="checkAnswerBtn" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs md:text-sm transition shadow-md flex items-center justify-center gap-1.5">
+              <span>Check Answer</span>
+            </button>
+          </div>
+
+          <!-- Answer Feedback Banner -->
+          <div id="answerFeedback" class="hidden p-3 rounded-lg text-xs font-semibold flex items-center gap-2"></div>
+        </div>
+
+      </div>
+
+      <!-- Scaffolding Help Selector: Choose Level of Help (4 Levels of Hints + Answer + Complete Solution) -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 shadow-xl space-y-4">
+        
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+              <span>Differentiated Help Selection</span>
+            </h3>
+            <p class="text-xs text-slate-400">Choose from 4 levels of hints, final answer, or complete solution:</p>
+          </div>
+          <span id="activeHelpBadge" class="text-xs px-2.5 py-1 rounded-md bg-amber-950/80 border border-amber-800/60 text-amber-300 font-bold">
+            Hint 1 Selected
+          </span>
+        </div>
+
+        <!-- 6 Level Selection Buttons: 4 Levels of Hints + Final Answer + Complete Solution -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs font-semibold">
+          
+          <!-- Hint 1: Concept -->
+          <button id="btnHint1" data-scaffold="hint1" class="scaffold-btn active p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-amber-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-amber-400 text-sm">💡</span>
+            <span>Hint 1</span>
+            <span class="text-[10px] text-slate-400 font-normal">Key Concept</span>
+          </button>
+
+          <!-- Hint 2: Setup -->
+          <button id="btnHint2" data-scaffold="hint2" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-sky-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-sky-400 text-sm">🔍</span>
+            <span>Hint 2</span>
+            <span class="text-[10px] text-slate-400 font-normal">Step Setup</span>
+          </button>
+
+          <!-- Hint 3: Execution -->
+          <button id="btnHint3" data-scaffold="hint3" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-indigo-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-indigo-400 text-sm">⚙️</span>
+            <span>Hint 3</span>
+            <span class="text-[10px] text-slate-400 font-normal">Execution</span>
+          </button>
+
+          <!-- Hint 4: Simplification -->
+          <button id="btnHint4" data-scaffold="hint4" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-purple-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-purple-400 text-sm">🎯</span>
+            <span>Hint 4</span>
+            <span class="text-[10px] text-slate-400 font-normal">Simplify</span>
+          </button>
+
+          <!-- Final Answer -->
+          <button id="btnAnswer" data-scaffold="answer" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-emerald-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-emerald-400 text-sm">✅</span>
+            <span>Final Answer</span>
+            <span class="text-[10px] text-slate-400 font-normal">Result Only</span>
+          </button>
+
+          <!-- Complete Solution -->
+          <button id="btnSolution" data-scaffold="solution" class="scaffold-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-rose-950/40 text-slate-200 flex flex-col items-center justify-center gap-1 transition text-center">
+            <span class="text-rose-400 text-sm">📝</span>
+            <span>Complete</span>
+            <span class="text-[10px] text-slate-400 font-normal">Full Steps</span>
+          </button>
+
+        </div>
+
+        <!-- Dynamic Scaffolding Help Display Window -->
+        <div id="scaffoldDisplayBox" class="p-5 rounded-xl border border-slate-800 bg-slate-950/90 min-h-[170px] flex flex-col justify-between shadow-inner transition-all duration-200">
+          <!-- Injected via JavaScript based on selected scaffold tier -->
+        </div>
+
+        <!-- Spoken Narration & Audio Controls for Help Level -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-400 border-t border-slate-800/80">
+          <div class="flex items-center space-x-2">
+            <button id="speakHelpBtn" class="px-3 py-1.5 rounded-lg bg-indigo-950 hover:bg-indigo-900 border border-indigo-800/60 text-indigo-300 font-semibold flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4 text-indigo-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
+              <span>Listen to Lady's Explanation</span>
+            </button>
+            <span class="text-[11px] text-slate-500 italic hidden md:inline">Pronounced naturally without LaTeX code</span>
+          </div>
+
+          <!-- Reveal Next Hint Shortcut -->
+          <button id="nextHintShortcutBtn" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 transition">
+            <span>Next Help Tier ➔</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Scratchpad Sliding Modal / Whiteboard Drawer -->
+  <div id="scratchpadModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 space-y-3 shadow-2xl flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="text-amber-400">✏️</span>
+          Student Scratchpad &amp; Notes
+        </h3>
+        <button id="closeScratchpadBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-400">
+        Jot down your scratch work, common denominators, or substitutions here while solving:
+      </p>
+      <textarea id="scratchpadArea" placeholder="Type your calculations and notes here..." class="w-full flex-1 min-h-[220px] bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs md:text-sm font-mono text-slate-200 focus:outline-none focus:ring-1 focus:ring-indigo-500 resize-none"></textarea>
+      <div class="flex items-center justify-between pt-1">
+        <button id="clearScratchpadBtn" class="text-xs text-rose-400 hover:underline">Clear Notes</button>
+        <button id="doneScratchpadBtn" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 10 Unit 1 Problems with 4 Levels of Hints, Final Answer, and Complete Solution (Zero raw LaTeX)
+    const problemData = [
+      {
+        id: 1,
+        category: "arithmetic",
+        source: "Workbook Page 4 • Board Work #3",
+        topic: "Fraction Subtraction",
+        questionText: "Subtract the fractions and express in simplest terms:",
+        mathHtml: `<span class="fraction"><span class="top">3</span><span class="bottom">4</span></span> &minus; <span class="fraction"><span class="top">5</span><span class="bottom">12</span></span>`,
+        acceptedAnswers: ["1/3", "0.333", "+1/3"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (Finding the Common Denominator)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                To subtract fractions, they must share a <strong>common denominator</strong>. Look closely at 4 and 12: since 12 is a multiple of 4 (4 &times; 3 = 12), what is the <strong>Least Common Denominator (LCD)</strong>?
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Principle: The LCD of 4 and 12 is 12.
+              </div>
+            `,
+            audio: "To subtract fractions, they must share a common denominator. Look closely at 4 and 12. Since 12 is a multiple of 4, the least common denominator is 12."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Creating Equivalent Fractions)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Convert <span class="fraction"><span class="top">3</span><span class="bottom">4</span></span> to have a denominator of 12 by multiplying both the numerator and denominator by 3:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top">3 &middot; 3</span><span class="bottom">4 &middot; 3</span></span> = <span class="fraction"><span class="top">9</span><span class="bottom">12</span></span>
+                <span class="text-slate-400 text-xs ml-3 font-sans">&rarr; Rewrite:</span>
+                <span class="fraction ml-2"><span class="top">9</span><span class="bottom">12</span></span> &minus; <span class="fraction"><span class="top">5</span><span class="bottom">12</span></span>
+              </div>
+            `,
+            audio: "Convert 3 over 4 to an equivalent fraction with denominator 12 by multiplying numerator and denominator by 3, giving 9 over 12. The problem becomes 9 over 12 minus 5 over 12."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Subtracting the Numerators)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Now subtract the numerators while keeping the common denominator 12:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top">9 &minus; 5</span><span class="bottom">12</span></span> = <span class="fraction"><span class="top">4</span><span class="bottom">12</span></span>
+              </div>
+            `,
+            audio: "Subtract the numerators: 9 minus 5 gives 4 over 12."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Prime Factorization Method)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Use the <strong>Prime Factorization Method</strong> to simplify <span class="fraction"><span class="top">4</span><span class="bottom">12</span></span>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-serif text-sm text-center space-y-1">
+                <div>4 = 2 &middot; 2 &emsp;|&emsp; 12 = 2 &middot; 2 &middot; 3</div>
+                <div><span class="fraction"><span class="top">2 &middot; 2</span><span class="bottom">2 &middot; 2 &middot; 3</span></span> &rarr; Cancel common 2s: <span class="fraction text-emerald-400 font-bold"><span class="top">1</span><span class="bottom">3</span></span></div>
+              </div>
+            `,
+            audio: "Use the prime factorization method: 4 factors into 2 times 2, and 12 factors into 2 times 2 times 3. Canceling the common pairs of twos leaves 1 over 3."
+          },
+          answer: {
+            title: "✅ Final Answer (Lowest Terms)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Simplified Value:</span>
+                <div class="text-4xl md:text-5xl font-black text-emerald-400 font-serif">
+                  <span class="fraction"><span class="top">1</span><span class="bottom">3</span></span>
+                </div>
+              </div>
+            `,
+            audio: "The final answer is 1 over 3."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Find Least Common Denominator (LCD)</strong>
+                  <span>Multiples of 4: 4, 8, <strong class="text-amber-300">12</strong> &bull; Multiples of 12: <strong class="text-amber-300">12</strong> &rArr; LCD = 12</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Convert to Equivalent Fractions</strong>
+                  <span class="font-serif"><span class="fraction"><span class="top">3 &middot; 3</span><span class="bottom">4 &middot; 3</span></span> &minus; <span class="fraction"><span class="top">5</span><span class="bottom">12</span></span> = <span class="fraction"><span class="top">9</span><span class="bottom">12</span></span> &minus; <span class="fraction"><span class="top">5</span><span class="bottom">12</span></span></span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Subtract &amp; Reduce</strong>
+                    <span class="font-serif"><span class="fraction"><span class="top">9 &minus; 5</span><span class="bottom">12</span></span> = <span class="fraction"><span class="top">4</span><span class="bottom">12</span></span> = <span class="fraction text-emerald-400 font-bold"><span class="top">1</span><span class="bottom">3</span></span></span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-xl font-serif px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60"><span class="fraction"><span class="top">1</span><span class="bottom">3</span></span></span>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: The LCD is 12. Step 2: Multiply 3 over 4 by 3 over 3 to get 9 over 12. Step 3: Subtract 5 to get 4 over 12. Divide numerator and denominator by 4 to get 1 over 3."
+          }
+        }
+      },
+      {
+        id: 2,
+        category: "arithmetic",
+        source: "Workbook Page 4 • Board Work #4",
+        topic: "Order of Operations with Fractions",
+        questionText: "Evaluate according to the order of operations:",
+        mathHtml: `(<span class="fraction"><span class="top">4</span><span class="bottom">7</span></span> &minus; <span class="fraction"><span class="top">2</span><span class="bottom">3</span></span>)<sup class="text-amber-400 font-bold ml-1">2</sup>`,
+        acceptedAnswers: ["4/441", "+4/441"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (Parentheses First)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                According to <strong>PEMDAS</strong>, always evaluate inside the parentheses before squaring! Find the LCD of 7 and 3 to subtract the fractions.
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Key Principle: 7 and 3 are prime to each other &rArr; LCD = 7 &times; 3 = 21.
+              </div>
+            `,
+            audio: "According to PEMDAS, always subtract inside the parentheses before applying the exponent. The least common denominator of 7 and 3 is 21."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Subtract Inside Parentheses)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Convert both fractions to twenty-firsts:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                (<span class="fraction"><span class="top">4 &middot; 3</span><span class="bottom">7 &middot; 3</span></span> &minus; <span class="fraction"><span class="top">2 &middot; 7</span><span class="bottom">3 &middot; 7</span></span>)&sup2; = (<span class="fraction"><span class="top">12</span><span class="bottom">21</span></span> &minus; <span class="fraction"><span class="top">14</span><span class="bottom">21</span></span>)&sup2;
+              </div>
+            `,
+            audio: "Convert 4 over 7 into 12 over 21, and 2 over 3 into 14 over 21."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Numerator Subtraction)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Subtract numerators inside the group: 12 &minus; 14 = &minus;2. The expression simplifies to:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-serif text-sm text-center">
+                (&minus;<span class="fraction"><span class="top">2</span><span class="bottom">21</span></span>)&sup2;
+              </div>
+            `,
+            audio: "12 minus 14 gives negative 2 over 21 inside the parentheses."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Squaring a Negative)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Square both the numerator and the denominator:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top">(-2)&sup2;</span><span class="bottom">21&sup2;</span></span> = <span class="fraction text-emerald-400 font-bold"><span class="top">4</span><span class="bottom">441</span></span>
+              </div>
+              <p class="text-slate-400 text-xs mt-1.5 italic">Remember: a negative squared always produces a positive result.</p>
+            `,
+            audio: "Square both parts: negative 2 squared is positive 4, and 21 squared is 441, giving 4 over 441."
+          },
+          answer: {
+            title: "✅ Final Answer (Lowest Terms)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Simplified Fraction:</span>
+                <div class="text-4xl md:text-5xl font-black text-emerald-400 font-serif">
+                  <span class="fraction"><span class="top">4</span><span class="bottom">441</span></span>
+                </div>
+              </div>
+            `,
+            audio: "The final answer is 4 over 441."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Common Denominator (LCD = 21)</strong>
+                  <span class="font-serif">(<span class="fraction"><span class="top">4 &middot; 3</span><span class="bottom">7 &middot; 3</span></span> &minus; <span class="fraction"><span class="top">2 &middot; 7</span><span class="bottom">3 &middot; 7</span></span>)&sup2; = (<span class="fraction"><span class="top">12</span><span class="bottom">21</span></span> &minus; <span class="fraction"><span class="top">14</span><span class="bottom">21</span></span>)&sup2;</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Subtract Numerators</strong>
+                  <span class="font-serif">12 &minus; 14 = &minus;2 &rArr; (&minus;<span class="fraction"><span class="top">2</span><span class="bottom">21</span></span>)&sup2;</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Square Both Numerator &amp; Denominator</strong>
+                    <span class="font-serif"><span class="fraction"><span class="top">(-2)&sup2;</span><span class="bottom">21&sup2;</span></span> = <span class="fraction text-emerald-400 font-bold"><span class="top">4</span><span class="bottom">441</span></span></span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-xl font-serif px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60"><span class="fraction"><span class="top">4</span><span class="bottom">441</span></span></span>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Convert to LCD 21. Step 2: 12 minus 14 is negative 2 over 21. Step 3: Square to get positive 4 over 441."
+          }
+        }
+      },
+      {
+        id: 3,
+        category: "arithmetic",
+        source: "Workbook Page 4 • Board Work #9",
+        topic: "Fraction Bar as Grouping Symbol",
+        questionText: "Simplify the complex arithmetic expression:",
+        mathHtml: `<span class="fraction"><span class="top">16 &minus; 3</span><span class="bottom">4 + 9</span></span>`,
+        acceptedAnswers: ["1", "1/1"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (Fraction Bar as Parentheses)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                A horizontal fraction bar acts as an <strong>implicit grouping symbol</strong>. You must simplify the entire numerator and denominator separately before dividing!
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Equivalent to: (16 &minus; 3) &divide; (4 + 9)
+              </div>
+            `,
+            audio: "A fraction bar acts as a grouping symbol. You must simplify the entire numerator and denominator separately before dividing."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Evaluate Numerator)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Compute the numerator subtraction first:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                16 &minus; 3 = <strong>13</strong>
+              </div>
+            `,
+            audio: "Evaluate numerator: 16 minus 3 is 13."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Evaluate Denominator)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Compute the denominator addition:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-serif text-sm text-center">
+                4 + 9 = <strong>13</strong>
+              </div>
+            `,
+            audio: "Evaluate denominator: 4 plus 9 is 13."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Divide Both Parts)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Divide the simplified numerator by the denominator:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top">13</span><span class="bottom">13</span></span> = <strong>1</strong>
+              </div>
+            `,
+            audio: "Divide 13 by 13. Any non-zero number divided by itself equals 1."
+          },
+          answer: {
+            title: "✅ Final Answer",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Simplified Value:</span>
+                <div class="text-5xl font-black text-emerald-400 font-mono">1</div>
+              </div>
+            `,
+            audio: "The final answer is 1."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Treat as Grouped Expressions</strong>
+                  <span class="font-serif"><span class="fraction"><span class="top">(16 &minus; 3)</span><span class="bottom">(4 + 9)</span></span></span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Simplify Top and Bottom</strong>
+                  <span class="font-serif">Top = 13 &bull; Bottom = 13 &rArr; <span class="fraction"><span class="top">13</span><span class="bottom">13</span></span></span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Perform Division</strong>
+                    <span>13 &divide; 13 = <strong class="text-emerald-400">1</strong></span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-2xl font-mono px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60">1</span>
+                </div>
+              </div>
+            `,
+            audio: "Step 1: Group top and bottom. Step 2: 16 minus 3 is 13, and 4 plus 9 is 13. Step 3: 13 divided by 13 equals 1."
+          }
+        }
+      },
+      {
+        id: 4,
+        category: "arithmetic",
+        source: "Workbook Page 4 • Board Work #10",
+        topic: "Prime Factorization Method",
+        questionText: "Simplify the product of fractions using the Prime Factorization Method:",
+        mathHtml: `<span class="fraction"><span class="top">(16)(3)</span><span class="bottom">(9)(4)</span></span>`,
+        acceptedAnswers: ["4/3", "1 1/3", "+4/3"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Key Concept (Prime Factorization Method)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                When simplifying and canceling, always use the <strong>Prime Factorization Method</strong>! Break every composite number into its prime factors:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                16 = 2 &middot; 2 &middot; 2 &middot; 2 &emsp;|&emsp; 9 = 3 &middot; 3 &emsp;|&emsp; 4 = 2 &middot; 2 &emsp;|&emsp; 3 is prime
+              </div>
+            `,
+            audio: "When canceling, use the prime factorization method. Break every composite number down into prime factors: 16 is 2 times 2 times 2 times 2, 9 is 3 times 3, and 4 is 2 times 2."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step Setup (Expand Fraction into Prime Factors)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Rewrite the entire fraction by replacing each number with its prime factorization:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top">(16)(3)</span><span class="bottom">(9)(4)</span></span> = <span class="fraction"><span class="top">(2 &middot; 2 &middot; 2 &middot; 2)(3)</span><span class="bottom">(3 &middot; 3)(2 &middot; 2)</span></span>
+              </div>
+            `,
+            audio: "Rewrite the fraction by expanding all terms into prime factors. The numerator becomes 2 times 2 times 2 times 2 times 3, and the denominator becomes 3 times 3 times 2 times 2."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution (Cancel Identical Prime Factors)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Cancel matching pairs of identical prime factors from numerator and denominator:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-serif text-sm text-center space-y-1">
+                <div>Cancel two pairs of 2s &bull; Cancel one pair of 3s:</div>
+                <div class="text-amber-300 font-bold"><span class="fraction"><span class="top">(2 &middot; 2)</span><span class="bottom">3</span></span> remaining</div>
+              </div>
+            `,
+            audio: "Cancel identical prime factors between the numerator and denominator: cancel two pairs of twos, and cancel one pair of threes."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Multiply Remaining Primes)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Multiply the remaining prime factors to get the simplified answer:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-serif text-sm text-center">
+                <span class="fraction"><span class="top">2 &middot; 2</span><span class="bottom">3</span></span> = <span class="fraction text-emerald-400 font-bold text-base"><span class="top">4</span><span class="bottom">3</span></span>
+              </div>
+            `,
+            audio: "Multiply the remaining prime factors: 2 times 2 in the numerator gives 4, and 3 remains in the denominator, giving 4 over 3."
+          },
+          answer: {
+            title: "✅ Final Answer (Improper Fraction)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Simplified Form via Prime Factorization:</span>
+                <div class="text-4xl md:text-5xl font-black text-emerald-400 font-serif">
+                  <span class="fraction"><span class="top">4</span><span class="bottom">3</span></span>
+                </div>
+              </div>
+            `,
+            audio: "The final answer in lowest terms is 4 over 3."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution (Prime Factorization Method)",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Prime Factorization</strong>
+                  <span>Break into prime factors: 16 = 2&middot;2&middot;2&middot;2 &bull; 9 = 3&middot;3 &bull; 4 = 2&middot;2</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Expand &amp; Cancel Identical Primes</strong>
+                  <span class="font-serif"><span class="fraction"><span class="top">(2&middot;2&middot;2&middot;2)(3)</span><span class="bottom">(3&middot;3)(2&middot;2)</span></span> &rarr; Cancel two 2s and one 3 from top and bottom</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Multiply Remaining Prime Factors</strong>
+                    <span class="font-serif"><span class="fraction"><span class="top">2 &middot; 2</span><span class="bottom">3</span></span> = <span class="fraction text-emerald-400 font-bold text-lg"><span class="top">4</span><span class="bottom">3</span></span></span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-xl font-serif px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60"><span class="fraction"><span class="top">4</span><span class="bottom">3</span></span></span>
+                </div>
+              </div>
+            `,
+            audio: "Complete solution using prime factorization. Break down into prime factors, expand the fraction, cancel identical prime factors from top and bottom, and multiply the remaining primes to get 4 over 3."
+          }
+        }
+      },
+      {
+        id: 5,
+        category: "algebra",
+        source: "Workbook Page 6 • Example 2",
+        topic: "Evaluating Expressions with Exponents & Absolute Values",
+        questionText: "Evaluate given x = &minus;1, y = &minus;3, and z = 2:",
+        mathHtml: `<span class="fraction"><span class="top">2x&sup2; + y&sup2;</span><span class="bottom">|&minus;10 + z&sup3;|</span></span>`,
+        acceptedAnswers: ["11/2", "5.5", "+11/2"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (Parentheses for Negative Values)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Always enclose negative substitutions in <strong>parentheses</strong>: (&minus;1)&sup2; = +1 and (&minus;3)&sup2; = +9. Also remember that the absolute value | ... | ensures the denominator is non-negative.
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Golden Rule: If x = &minus;1, write (-1)&sup2; = +1 (NOT -1&sup2; = -1!)
+              </div>
+            `,
+            audio: "Always use parentheses when substituting negative numbers. Negative 1 squared is positive 1, and negative 3 squared is positive 9."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Evaluate Numerator)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Calculate the numerator with exponents first, then multiply:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-xs text-center">
+                2(-1)&sup2; + (-3)&sup2; = 2(1) + 9 = 2 + 9 = <strong>11</strong>
+              </div>
+            `,
+            audio: "Numerator: 2 times negative 1 squared plus negative 3 squared equals 2 times 1 plus 9, which is 11."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Evaluate Denominator Inside |...|)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                In the denominator, evaluate 2&sup3; = 8, then calculate inside the absolute value:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-mono text-xs text-center">
+                |&minus;10 + 2&sup3;| = |&minus;10 + 8| = |&minus;2|
+              </div>
+            `,
+            audio: "Inside the absolute value: 2 cubed is 8. Negative 10 plus 8 is negative 2."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Apply Absolute Value & Divide)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                The absolute value of &minus;2 is positive 2:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-serif text-sm text-center">
+                |&minus;2| = 2 &rArr; <span class="fraction text-emerald-400 font-bold"><span class="top">11</span><span class="bottom">2</span></span>
+              </div>
+            `,
+            audio: "The absolute value of negative 2 is positive 2. Dividing gives 11 over 2."
+          },
+          answer: {
+            title: "✅ Final Answer (Improper Fraction)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Simplified Ratio:</span>
+                <div class="text-4xl md:text-5xl font-black text-emerald-400 font-serif">
+                  <span class="fraction"><span class="top">11</span><span class="bottom">2</span></span>
+                </div>
+              </div>
+            `,
+            audio: "The final answer is 11 over 2."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Substitute with Parentheses</strong>
+                  <span class="font-serif"><span class="fraction"><span class="top">2(-1)&sup2; + (-3)&sup2;</span><span class="bottom">|&minus;10 + (2)&sup3;|</span></span></span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Simplify Exponents</strong>
+                  <span>Top: 2(1) + 9 = 11 &bull; Bottom: |&minus;10 + 8| = |&minus;2| = 2</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Form Final Fraction</strong>
+                    <span class="font-serif text-emerald-400 font-bold"><span class="fraction"><span class="top">11</span><span class="bottom">2</span></span></span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-xl font-serif px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60"><span class="fraction"><span class="top">11</span><span class="bottom">2</span></span></span>
+                </div>
+              </div>
+            `,
+            audio: "Substitute with parentheses. Numerator simplifies to 11. Denominator simplifies to absolute value of negative 2, which is 2. The result is 11 over 2."
+          }
+        }
+      },
+      {
+        id: 6,
+        category: "algebra",
+        source: "Workbook Page 6 • Example 5",
+        topic: "Evaluating Quadratic Discriminant & Radical",
+        questionText: "For a = 2, b = &minus;10, and c = 8, evaluate:",
+        mathHtml: `<span class="fraction"><span class="top">&minus;b + &radic;(b&sup2; &minus; 4ac)</span><span class="bottom">2a</span></span>`,
+        acceptedAnswers: ["4", "+4"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (Signs & Discriminant)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Watch the double negative: &minus;b = &minus;(&minus;10) = +10. First evaluate the discriminant b&sup2; &minus; 4ac under the square root.
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Check: (&minus;10)&sup2; = 100, and 4(2)(8) = 64.
+              </div>
+            `,
+            audio: "Negative b becomes positive 10. First evaluate discriminant under the square root."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Subtract Under Radical)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Subtract under the square root: 100 &minus; 64 = 36:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-serif text-sm text-center">
+                &radic;36
+              </div>
+            `,
+            audio: "100 minus 64 under the radical is 36."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Take Square Root & Add Top)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Since 36 is a perfect square, &radic;36 = 6. Numerator becomes:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-serif text-sm text-center">
+                10 + 6 = <strong>16</strong>
+              </div>
+            `,
+            audio: "The square root of 36 is 6. The numerator is 10 plus 6, which is 16."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Divide by Denominator 2a)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Denominator is 2a = 2(2) = 4. Divide numerator by denominator:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-serif text-sm text-center">
+                16 &divide; 4 = <strong class="text-emerald-400">4</strong>
+              </div>
+            `,
+            audio: "Denominator is 2 times 2 which is 4. 16 divided by 4 equals 4."
+          },
+          answer: {
+            title: "✅ Final Answer (Integer)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Simplified Value:</span>
+                <div class="text-5xl font-black text-emerald-400 font-mono">4</div>
+              </div>
+            `,
+            audio: "The final answer is 4."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Substitute with Parentheses</strong>
+                  <span class="font-serif"><span class="fraction"><span class="top">&minus;(&minus;10) + &radic;((&minus;10)&sup2; &minus; 4(2)(8))</span><span class="bottom">2(2)</span></span></span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Evaluate Inside Radical</strong>
+                  <span>100 &minus; 64 = 36 &rArr; &radic;36 = 6</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Divide Numerator by Denominator</strong>
+                    <span class="font-serif"><span class="fraction"><span class="top">10 + 6</span><span class="bottom">4</span></span> = <span class="fraction"><span class="top">16</span><span class="bottom">4</span></span> = <strong class="text-emerald-400 font-mono">4</strong></span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-2xl font-mono px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60">4</span>
+                </div>
+              </div>
+            `,
+            audio: "Substitute with parentheses. Under the radical, 100 minus 64 is 36, and square root of 36 is 6. 10 plus 6 is 16, divided by 4 gives 4."
+          }
+        }
+      },
+      {
+        id: 7,
+        category: "algebra",
+        source: "Workbook Page 7 • Translation A",
+        topic: "Translating English: Less Than Reversal Rule",
+        questionText: "Translate into an algebraic expression:",
+        mathHtml: `<span class="text-amber-300 font-serif italic text-2xl md:text-3xl">&ldquo;fourteen less than half of a number&rdquo;</span>`,
+        acceptedAnswers: ["1/2x-14", "1/2x - 14", "x/2-14", "x/2 - 14", "(1/2)x-14", "(1/2)x - 14"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (The 'Less Than' Reversal Rule)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                The words <strong>"less than"</strong> reverse the normal reading order! You must start with the main quantity and subtract 14 at the end: [Quantity] &minus; 14.
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Common Trap: Writing 14 &minus; [Quantity] is backwards!
+              </div>
+            `,
+            audio: "The words 'less than' reverse the normal order. Start with the main quantity and subtract 14 at the end."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Translate 'Half of a Number')",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Let x be the unknown number. "Half of a number" translates to multiplying x by <span class="fraction"><span class="top">1</span><span class="bottom">2</span></span>:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-sm text-center">
+                <span class="fraction"><span class="top">1</span><span class="bottom">2</span></span>x &nbsp; (or x/2)
+              </div>
+            `,
+            audio: "Let x represent the number. Half of a number is 1 over 2 x."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Apply Subtraction)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Subtract 14 from that expression:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-mono text-sm text-center">
+                <span class="fraction"><span class="top">1</span><span class="bottom">2</span></span>x &minus; 14
+              </div>
+            `,
+            audio: "Subtract 14 from 1 over 2 x to get 1 over 2 x minus 14."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Order Verification)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Verify the placement: 14 is subtracted from half of x, NOT half of x subtracted from 14.
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-mono text-sm text-center">
+                Correct: <span class="text-emerald-400 font-bold"><span class="fraction"><span class="top">1</span><span class="bottom">2</span></span>x &minus; 14</span> &bull; Incorrect: 14 &minus; &frac12;x
+              </div>
+            `,
+            audio: "Verify that 14 is placed after the subtraction sign."
+          },
+          answer: {
+            title: "✅ Final Answer (Algebraic Expression)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Algebraic Form:</span>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-mono">
+                  <span class="fraction"><span class="top">1</span><span class="bottom">2</span></span>x &minus; 14
+                </div>
+              </div>
+            `,
+            audio: "The final answer is 1 over 2 x minus 14."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Define the Variable</strong>
+                  <span>Let x = the unknown number</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Translate 'half of a number'</strong>
+                  <span><span class="fraction"><span class="top">1</span><span class="bottom">2</span></span>x &bull; (or x/2)</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: 'Fourteen less than' Reversal</strong>
+                    <span>Subtract 14 at end: <strong class="text-emerald-400 font-mono"><span class="fraction"><span class="top">1</span><span class="bottom">2</span></span>x &minus; 14</strong></span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-lg font-mono px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60"><span class="fraction"><span class="top">1</span><span class="bottom">2</span></span>x &minus; 14</span>
+                </div>
+              </div>
+            `,
+            audio: "Let x be the variable. Half of x is 1 over 2 x. Subtract 14 to get 1 over 2 x minus 14."
+          }
+        }
+      },
+      {
+        id: 8,
+        category: "algebra",
+        source: "Workbook Page 7 • Translation B",
+        topic: "Translating Powers & Opposites",
+        questionText: "Translate into an algebraic expression:",
+        mathHtml: `<span class="text-amber-300 font-serif italic text-2xl md:text-3xl">&ldquo;the difference between a number cubed and the opposite of that number&rdquo;</span>`,
+        acceptedAnswers: ["x^3+x", "x^3 + x", "x^3-(-x)", "x^3 - (-x)", "x³+x", "x³ + x"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (Difference & Opposite)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                "The difference between A and B" sets up subtraction: A &minus; B. The opposite of a number x is &minus;x.
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                First term: x&sup3; &bull; Second term: &minus;x
+              </div>
+            `,
+            audio: "Difference means subtract: first quantity minus second quantity. A number cubed is x cubed, and its opposite is negative x."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Form the Difference)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Subtract the opposite from the cube:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-sm text-center">
+                x&sup3; &minus; (&minus;x)
+              </div>
+            `,
+            audio: "Subtract the opposite from the cube: x cubed minus negative x."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Recognize Double Negative)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Subtracting a negative quantity is equivalent to addition:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-mono text-sm text-center">
+                &minus;(&minus;x) = +x
+              </div>
+            `,
+            audio: "Minus a negative x becomes plus x."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Combine into Final Form)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Combine the terms into simplified form:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-mono text-sm text-center">
+                x&sup3; + x
+              </div>
+            `,
+            audio: "The simplified expression is x cubed plus x."
+          },
+          answer: {
+            title: "✅ Final Answer (Simplified Expression)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Simplified Expression:</span>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-mono">x&sup3; + x</div>
+              </div>
+            `,
+            audio: "The final answer is x cubed plus x."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Translate Parts</strong>
+                  <span>• 'a number cubed' = x&sup3;<br>• 'opposite of that number' = &minus;x</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Difference Operation</strong>
+                  <span class="font-mono">x&sup3; &minus; (&minus;x)</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Simplify Double Negative</strong>
+                    <span>&minus;(&minus;) becomes + &rArr; <strong class="text-emerald-400 font-mono">x&sup3; + x</strong></span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-xl font-mono px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60">x&sup3; + x</span>
+                </div>
+              </div>
+            `,
+            audio: "A number cubed is x cubed. Its opposite is negative x. The difference is x cubed minus negative x, which simplifies to x cubed plus x."
+          }
+        }
+      },
+      {
+        id: 9,
+        category: "algebra",
+        source: "Workbook Page 7 • Translation C",
+        topic: "Translating Square of a Difference",
+        questionText: "Translate into an algebraic expression:",
+        mathHtml: `<span class="text-amber-300 font-serif italic text-2xl md:text-3xl">&ldquo;the square of the difference between a number and eight&rdquo;</span>`,
+        acceptedAnswers: ["(x-8)^2", "(x - 8)^2", "(x-8)²", "(x - 8)²"],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (Grouping Parentheses First)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Notice the key phrase: <strong>"the square OF the difference"</strong>. This means you must form the difference in parentheses first, and then square the entire grouped quantity!
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Warning: Writing x&sup2; &minus; 8 is incorrect!
+              </div>
+            `,
+            audio: "Square of the difference means you must group the difference in parentheses first, then square."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Form the Difference)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                The difference between a number x and 8 is:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-sm text-center">
+                x &minus; 8
+              </div>
+            `,
+            audio: "The difference between a number and 8 is x minus 8."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Wrap in Parentheses)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Because the square applies to the whole difference, wrap it in parentheses:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-mono text-sm text-center">
+                (x &minus; 8)
+              </div>
+            `,
+            audio: "Wrap x minus 8 in parentheses."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Apply Power 2)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Raise the parenthesized group to the second power:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-mono text-sm text-center">
+                (x &minus; 8)&sup2;
+              </div>
+            `,
+            audio: "Raise the group to power 2 to get open parenthesis x minus 8 squared."
+          },
+          answer: {
+            title: "✅ Final Answer (Grouped Algebraic Expression)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">Algebraic Form:</span>
+                <div class="text-3xl md:text-4xl font-black text-emerald-400 font-mono">(x &minus; 8)&sup2;</div>
+              </div>
+            `,
+            audio: "The final answer is open parenthesis x minus 8 close parenthesis squared."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Translate Inner Difference</strong>
+                  <span>'difference between a number and 8' = (x &minus; 8)</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: 'Square of...' Requirement</strong>
+                  <span>Group in parentheses to square the whole difference: (x &minus; 8)&sup2;</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Verification</strong>
+                    <span class="text-xs">&ne; x&sup2; &minus; 8 and &ne; x&sup2; &minus; 64</span>
+                  </div>
+                  <span class="text-emerald-400 font-bold text-lg font-mono px-3 py-1 bg-emerald-950/60 rounded border border-emerald-800/60">(x &minus; 8)&sup2;</span>
+                </div>
+              </div>
+            `,
+            audio: "The difference between x and 8 is grouped in parentheses as x minus 8, and raised to power 2 to give open parenthesis x minus 8 squared."
+          }
+        }
+      },
+      {
+        id: 10,
+        category: "algebra",
+        source: "Workbook Page 7 • Translation D",
+        topic: "Reverse Translation (Algebra to English)",
+        questionText: "Translate the algebraic expression into English words:",
+        mathHtml: `<span class="fraction text-3xl md:text-4xl"><span class="top">2m</span><span class="bottom">n&sup2;</span></span>`,
+        acceptedAnswers: [
+          "the quotient of twice m and the square of n",
+          "the quotient of 2m and n squared",
+          "the quotient of twice m and n squared",
+          "twice m divided by the square of n",
+          "twice m divided by n squared",
+          "quotient of twice m and the square of n"
+        ],
+        hints: {
+          hint1: {
+            title: "💡 Hint 1: Conceptual Strategy (Fraction Bar as 'Quotient')",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                A fraction division bar is formally stated in English as <strong>"the quotient of [numerator] and [denominator]"</strong>.
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-amber-300 font-mono text-xs">
+                Template: "The quotient of [2m] and [n&sup2;]"
+              </div>
+            `,
+            audio: "A fraction bar represents division, stated in words as the quotient of the numerator and the denominator."
+          },
+          hint2: {
+            title: "🔍 Hint 2: Step-by-Step Setup (Translate 2m)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Express the numerator 2m in words:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-sky-300 font-mono text-xs text-center">
+                2m = <strong>"twice m"</strong> (or "two times m")
+              </div>
+            `,
+            audio: "The numerator 2m is 'twice m'."
+          },
+          hint3: {
+            title: "⚙️ Hint 3: Execution Clue (Translate n&sup2;)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Express the denominator n&sup2; in words:
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 font-mono text-xs text-center">
+                n&sup2; = <strong>"the square of n"</strong> (or "n squared")
+              </div>
+            `,
+            audio: "The denominator n squared is 'the square of n'."
+          },
+          hint4: {
+            title: "🎯 Hint 4: Simplification (Combine into Full Sentence)",
+            content: `
+              <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                Assemble the full sentence: "The quotient of [2m] and [n&sup2;]":
+              </p>
+              <div class="mt-2.5 p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-purple-300 font-serif italic text-sm text-center">
+                &ldquo;The quotient of twice m and the square of n&rdquo;
+              </div>
+            `,
+            audio: "Combine them: the quotient of twice m and the square of n."
+          },
+          answer: {
+            title: "✅ Final Answer (English Words)",
+            content: `
+              <div class="text-center py-2 space-y-2">
+                <span class="text-slate-400 text-xs block">English Translation:</span>
+                <div class="text-xl md:text-2xl font-bold text-emerald-400 italic">
+                  &ldquo;The quotient of twice m and the square of n&rdquo;
+                </div>
+              </div>
+            `,
+            audio: "The final answer is: the quotient of twice m and the square of n."
+          },
+          solution: {
+            title: "📝 Complete Step-by-Step Solution",
+            content: `
+              <div class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 1: Main Operation</strong>
+                  <span>Fraction bar signifies division &rArr; 'The quotient of...'</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-indigo-400 block mb-1">Step 2: Translate Terms</strong>
+                  <span>• 2m = 'twice m'<br>• n&sup2; = 'the square of n'</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <strong class="text-emerald-400 block mb-1">Step 3: Standard English Sentence</strong>
+                    <span class="text-emerald-400 italic font-semibold">&ldquo;The quotient of twice m and the square of n&rdquo;</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400">(Also valid: "twice m divided by the square of n")</span>
+                </div>
+              </div>
+            `,
+            audio: "The fraction line represents quotient. Numerator 2m is twice m. Denominator n squared is the square of n. Combined: the quotient of twice m and the square of n."
+          }
+        }
+      }
+    ];
+
+    // State Variables
+    let currentProblemIdx = 0;
+    let currentScaffold = 'hint1'; // 'hint1', 'hint2', 'hint3', 'hint4', 'answer', 'solution'
+    let currentFilter = 'all';
+    let masteredProblems = new Set();
+    let selectedFemaleVoice = null;
+
+    // DOM References
+    const problemListContainer = document.getElementById('problemList');
+    const activeProblemNumber = document.getElementById('activeProblemNumber');
+    const activeProblemCategory = document.getElementById('activeProblemCategory');
+    const activeProblemTitle = document.getElementById('activeProblemTitle');
+    const activeProblemMath = document.getElementById('activeProblemMath');
+    const activeHelpBadge = document.getElementById('activeHelpBadge');
+    const scaffoldDisplayBox = document.getElementById('scaffoldDisplayBox');
+    const studentAnswerInput = document.getElementById('studentAnswerInput');
+    const checkAnswerBtn = document.getElementById('checkAnswerBtn');
+    const answerFeedback = document.getElementById('answerFeedback');
+    const masteryScore = document.getElementById('masteryScore');
+    const masteryBar = document.getElementById('masteryBar');
+    const prevProbBtn = document.getElementById('prevProbBtn');
+    const nextProbBtn = document.getElementById('nextProbBtn');
+    const speakHelpBtn = document.getElementById('speakHelpBtn');
+    const nextHintShortcutBtn = document.getElementById('nextHintShortcutBtn');
+    const voiceNarrateBtn = document.getElementById('voiceNarrateBtn');
+
+    // Scratchpad elements
+    const scratchpadBtn = document.getElementById('scratchpadBtn');
+    const scratchpadModal = document.getElementById('scratchpadModal');
+    const closeScratchpadBtn = document.getElementById('closeScratchpadBtn');
+    const doneScratchpadBtn = document.getElementById('doneScratchpadBtn');
+    const clearScratchpadBtn = document.getElementById('clearScratchpadBtn');
+    const scratchpadArea = document.getElementById('scratchpadArea');
+
+    // Scaffold Buttons
+    const scaffoldButtons = document.querySelectorAll('.scaffold-btn');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+
+    // Lady's Voice Setup
+    function setupVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      const keywords = ['zira', 'samantha', 'victoria', 'karen', 'jenny', 'aria', 'female', 'catherine', 'hazel', 'susan'];
+      for (const kw of keywords) {
+        const found = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes(kw));
+        if (found) {
+          selectedFemaleVoice = found;
+          return;
+        }
+      }
+      selectedFemaleVoice = voices.find(v => v.lang.startsWith('en') && !/david|mark|george|guy|male/i.test(v.name)) || voices[0];
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = setupVoice;
+      setupVoice();
+    }
+
+    let speechTimer = null;
+    let isSpeaking = false;
+
+    function stopSpeech() {
+      if (speechTimer) {
+        clearTimeout(speechTimer);
+        speechTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+    }
+
+    function speakCurrentScaffold() {
+      if (!('speechSynthesis' in window)) return;
+      // Stop any current speech and clear existing timer to prevent overlapping audio / echoes
+      stopSpeech();
+
+      // Async cancellation buffer (60ms) to allow Windows SAPI audio pipeline to flush
+      // and prevent double-voice echo
+      speechTimer = setTimeout(() => {
+        if (!selectedFemaleVoice) setupVoice();
+
+        const prob = problemData[currentProblemIdx];
+        const audioText = prob.hints[currentScaffold]?.audio || "Select a hint above.";
+
+        const utterance = new SpeechSynthesisUtterance(audioText);
+        if (selectedFemaleVoice) utterance.voice = selectedFemaleVoice;
+        utterance.pitch = 1.15;
+        utterance.rate = 1.0;
+
+        utterance.onstart = () => { isSpeaking = true; };
+        utterance.onend = () => { isSpeaking = false; };
+        utterance.onerror = (e) => {
+          console.warn("Speech error:", e);
+          isSpeaking = false;
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }, 60);
+    }
+
+    // Render Problem List in Sidebar
+    function renderProblemList() {
+      problemListContainer.innerHTML = '';
+      
+      problemData.forEach((prob, idx) => {
+        if (currentFilter !== 'all' && prob.category !== currentFilter) return;
+
+        const isCurrent = idx === currentProblemIdx;
+        const isMastered = masteredProblems.has(prob.id);
+
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-xl border cursor-pointer transition flex items-center justify-between ${
+          isCurrent 
+            ? 'bg-indigo-950/70 border-indigo-500 shadow-md' 
+            : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900/60'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center space-x-2.5 truncate">
+            <span class="w-6 h-6 rounded-lg ${isMastered ? 'bg-emerald-900 text-emerald-300' : 'bg-slate-800 text-slate-300'} font-mono text-xs flex items-center justify-center font-bold">
+              ${isMastered ? '✓' : prob.id}
+            </span>
+            <div class="truncate">
+              <span class="text-xs font-bold ${isCurrent ? 'text-white' : 'text-slate-300'} block truncate">
+                ${prob.topic}
+              </span>
+              <span class="text-[10px] text-slate-500 truncate block">${prob.source}</span>
+            </div>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded font-mono ${isMastered ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-slate-900 text-slate-500'}">
+            ${isMastered ? 'Solved' : 'Practice'}
+          </span>
+        `;
+
+        card.addEventListener('click', () => {
+          selectProblem(idx);
+        });
+
+        problemListContainer.appendChild(card);
+      });
+    }
+
+    // Update Main Workspace View
+    function renderCurrentWorkspace() {
+      const prob = problemData[currentProblemIdx];
+
+      activeProblemNumber.innerText = `Problem ${prob.id} of ${problemData.length}`;
+      activeProblemCategory.innerText = prob.source;
+      activeProblemTitle.innerText = prob.questionText;
+      activeProblemMath.innerHTML = prob.mathHtml;
+
+      // Reset feedback and input
+      studentAnswerInput.value = '';
+      answerFeedback.classList.add('hidden');
+
+      // Update Active Scaffolding View
+      renderScaffoldContent();
+      renderProblemList();
+    }
+
+    // Render Active Help Scaffold Box
+    function renderScaffoldContent() {
+      const prob = problemData[currentProblemIdx];
+      const scaffoldObj = prob.hints[currentScaffold];
+
+      // Update Scaffolding Buttons Active State
+      scaffoldButtons.forEach(btn => {
+        if (btn.dataset.scaffold === currentScaffold) {
+          btn.classList.add('active', 'border-indigo-400', 'bg-indigo-950/70', 'text-white');
+        } else {
+          btn.classList.remove('active', 'border-indigo-400', 'bg-indigo-950/70', 'text-white');
+        }
+      });
+
+      // Update badge label
+      const badgeLabels = {
+        hint1: '💡 Hint 1: Key Concept',
+        hint2: '🔍 Hint 2: Step Setup',
+        hint3: '⚙️ Hint 3: Execution',
+        hint4: '🎯 Hint 4: Simplification',
+        answer: '✅ Final Answer Only',
+        solution: '📝 Complete Solution'
+      };
+      activeHelpBadge.innerText = badgeLabels[currentScaffold] || 'Help Level';
+
+      // Inject Content
+      scaffoldDisplayBox.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">${scaffoldObj.title}</span>
+            <span class="text-[10px] text-slate-400 italic">Level Selected</span>
+          </div>
+          <div>
+            ${scaffoldObj.content}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectProblem(index) {
+      if (index < 0 || index >= problemData.length) return;
+      currentProblemIdx = index;
+      currentScaffold = 'hint1';
+      renderCurrentWorkspace();
+    }
+
+    // Scaffold selection buttons click handlers (clean render, stops previous voice to eliminate echo)
+    scaffoldButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopSpeech();
+        currentScaffold = btn.dataset.scaffold;
+        renderScaffoldContent();
+      });
+    });
+
+    // Next help tier shortcut
+    nextHintShortcutBtn.addEventListener('click', () => {
+      const order = ['hint1', 'hint2', 'hint3', 'hint4', 'answer', 'solution'];
+      const nextIdx = (order.indexOf(currentScaffold) + 1) % order.length;
+      currentScaffold = order[nextIdx];
+      renderScaffoldContent();
+      speakCurrentScaffold();
+    });
+
+    // Check Answer Logic
+    checkAnswerBtn.addEventListener('click', () => {
+      const userRaw = studentAnswerInput.value.trim().toLowerCase().replace(/\s+/g, '');
+      const prob = problemData[currentProblemIdx];
+      
+      if (!userRaw) {
+        showFeedback(false, "Please enter an answer before checking.");
+        return;
+      }
+
+      const isCorrect = prob.acceptedAnswers.some(ans => {
+        const cleanAns = ans.trim().toLowerCase().replace(/\s+/g, '');
+        return userRaw === cleanAns;
+      });
+
+      if (isCorrect) {
+        masteredProblems.add(prob.id);
+        updateMasteryDisplay();
+        showFeedback(true, "🎉 Excellent! Your answer is completely correct! Review Complete Solution below if you'd like to check every step.");
+        currentScaffold = 'solution';
+        renderScaffoldContent();
+        renderProblemList();
+      } else {
+        showFeedback(false, "💡 Not quite there yet! Take a breath — try clicking Hint 1 or Hint 2 above to see a helpful clue!");
+      }
+    });
+
+    function showFeedback(isSuccess, message) {
+      answerFeedback.classList.remove('hidden', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-800', 'bg-rose-950/80', 'text-rose-300', 'border-rose-800');
+      if (isSuccess) {
+        answerFeedback.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border', 'border-emerald-800');
+      } else {
+        answerFeedback.classList.add('bg-rose-950/80', 'text-rose-300', 'border', 'border-rose-800');
+      }
+      answerFeedback.innerHTML = message;
+    }
+
+    function updateMasteryDisplay() {
+      const count = masteredProblems.size;
+      masteryScore.innerText = `${count} / ${problemData.length}`;
+      masteryBar.style.width = `${(count / problemData.length) * 100}%`;
+    }
+
+    // Filter tabs
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active', 'text-white', 'bg-slate-800'));
+        tab.classList.add('active', 'text-white', 'bg-slate-800');
+        currentFilter = tab.dataset.filter;
+        renderProblemList();
+      });
+    });
+
+    // Navigation buttons
+    prevProbBtn.addEventListener('click', () => {
+      if (currentProblemIdx > 0) selectProblem(currentProblemIdx - 1);
+    });
+
+    nextProbBtn.addEventListener('click', () => {
+      if (currentProblemIdx < problemData.length - 1) selectProblem(currentProblemIdx + 1);
+    });
+
+    // Voice button
+    speakHelpBtn.addEventListener('click', speakCurrentScaffold);
+    voiceNarrateBtn.addEventListener('click', () => {
+      speakCurrentScaffold();
+    });
+
+    // Scratchpad Modal Handlers
+    scratchpadBtn.addEventListener('click', () => scratchpadModal.classList.remove('hidden'));
+    closeScratchpadBtn.addEventListener('click', () => scratchpadModal.classList.add('hidden'));
+    doneScratchpadBtn.addEventListener('click', () => scratchpadModal.classList.add('hidden'));
+    clearScratchpadBtn.addEventListener('click', () => { scratchpadArea.value = ''; });
+
+    // Keyboard Shortcuts: Left/Right to change problem, 1-4 for Hints, 5 for Answer, 6 for Solution
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight') {
+        if (currentProblemIdx < problemData.length - 1) selectProblem(currentProblemIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        if (currentProblemIdx > 0) selectProblem(currentProblemIdx - 1);
+      } else if (e.key === '1') {
+        currentScaffold = 'hint1';
+        renderScaffoldContent();
+        speakCurrentScaffold();
+      } else if (e.key === '2') {
+        currentScaffold = 'hint2';
+        renderScaffoldContent();
+        speakCurrentScaffold();
+      } else if (e.key === '3') {
+        currentScaffold = 'hint3';
+        renderScaffoldContent();
+        speakCurrentScaffold();
+      } else if (e.key === '4') {
+        currentScaffold = 'hint4';
+        renderScaffoldContent();
+        speakCurrentScaffold();
+      } else if (e.key === '5') {
+        currentScaffold = 'answer';
+        renderScaffoldContent();
+        speakCurrentScaffold();
+      } else if (e.key === '6') {
+        currentScaffold = 'solution';
+        renderScaffoldContent();
+        speakCurrentScaffold();
+      }
+    });
+
+    // Initial render
+    renderCurrentWorkspace();
+  </script>
+</body>
+</html>
