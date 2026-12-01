@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture video1-Unit1-Section1-The Language of Algebra and Arithmetic Review</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #070a13;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .aspect-16-9 {
+      aspect-ratio: 16 / 9;
+    }
+    .math-serif {
+      font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+    }
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .fraction .top {
+      border-bottom: 2px solid currentColor;
+      padding-bottom: 2px;
+    }
+    .fraction .bottom {
+      padding-top: 2px;
+    }
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.15); }
+    }
+    .animate-rec {
+      animation: pulse-fast 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-2 md:p-6 bg-[#070a13] text-slate-100">
+
+  <!-- Main Container: Maximized Continuous Screen (16:9 Widescreen) -->
+  <div id="videoContainer" class="w-full max-w-6xl flex flex-col items-center transition-all duration-300">
+    
+    <!-- Top Action Notification Bar (Recording / MP4 Export) -->
+    <div id="recordingBanner" class="w-full mb-3 hidden bg-rose-950/90 border border-rose-600/70 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs md:text-sm text-rose-200 shadow-xl transition-all">
+      <div class="flex items-center gap-2.5">
+        <span class="w-3.5 h-3.5 rounded-full bg-rose-500 animate-rec inline-block"></span>
+        <span class="font-bold text-white uppercase tracking-wider">Recording in Progress:</span>
+        <span id="recTimer" class="font-mono text-rose-300 font-semibold">00:00</span>
+        <span class="text-rose-300/80 hidden sm:inline">• Capturing 1080p video with Lady's narration</span>
+      </div>
+      <button id="stopRecBtn" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1 rounded-lg transition shadow flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>
+        <span>Finish &amp; Download MP4</span>
+      </button>
+    </div>
+
+    <!-- Video Player Frame: Continuous Single Widescreen Canvas -->
+    <div id="lectureCanvasWrapper" class="relative w-full aspect-16-9 bg-slate-900/95 rounded-2xl overflow-hidden shadow-2xl border border-slate-800 flex flex-col justify-between select-none">
+      
+      <!-- Top Screen Header (Widescreen Lecture Banner) -->
+      <div class="flex items-center justify-between px-6 py-3 bg-slate-950/90 border-b border-slate-800/80 z-20">
+        <div class="flex items-center space-x-3">
+          <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+          <span class="text-xs md:text-sm font-semibold tracking-wider text-slate-300 uppercase">M090 Introductory Algebra</span>
+        </div>
+        <div class="flex items-center space-x-3">
+          <span id="slideCategory" class="text-xs font-semibold text-amber-400 bg-amber-950/50 border border-amber-800/60 px-3 py-1 rounded-full">
+            Unit 1 – Section 1.0: Introduction
+          </span>
+          <span id="voiceBadge" class="text-xs font-medium text-purple-300 bg-purple-950/50 border border-purple-800/60 px-2.5 py-1 rounded-full flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-purple-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+            Lecturer Voice: Female
+          </span>
+        </div>
+      </div>
+
+      <!-- Slide Viewport (Continuous Display Area - Enlarged Main Content) -->
+      <div id="slideContent" class="flex-1 p-6 md:p-12 flex flex-col justify-center items-center relative overflow-hidden transition-all duration-300">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <!-- Closed Captions / Spoken Script Display -->
+      <div class="px-6 py-3 bg-slate-950/95 border-t border-slate-800/80 flex items-center min-h-[58px] z-20">
+        <span class="text-xs md:text-sm font-bold text-amber-400 mr-3 shrink-0 flex items-center">
+          <svg class="w-4 h-4 mr-1 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/></svg>
+          LECTURER:
+        </span>
+        <p id="captionText" class="text-xs md:text-sm text-slate-200 italic line-clamp-2 leading-relaxed">
+          "Hello everyone. Welcome to Unit 1, Section 1: The Language of Algebra and Arithmetic Review..."
+        </p>
+      </div>
+
+      <!-- Video Control Bar (Single Continuous Screen Controls) -->
+      <div class="px-6 py-3 bg-slate-950 flex items-center justify-between border-t border-slate-800 z-20">
+        <div class="flex items-center space-x-3">
+          <!-- Play / Pause -->
+          <button id="playBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg transition shadow-md flex items-center justify-center font-medium text-xs md:text-sm gap-1.5">
+            <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"/></svg>
+            <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+            <span id="playBtnText">Play Lecture</span>
+          </button>
+          
+          <!-- Previous Slide -->
+          <button id="prevBtn" title="Previous Slide (Left Arrow)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-2 rounded-lg transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          </button>
+          
+          <!-- Next Slide -->
+          <button id="nextBtn" title="Next Slide (Right Arrow)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-2 rounded-lg transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+          </button>
+          
+          <!-- Time / Slide Indicator -->
+          <span id="slideIndicator" class="text-xs md:text-sm font-mono text-slate-400 pl-2">
+            Slide 1 / 14 • 0:00
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex-1 mx-6 hidden sm:block">
+          <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden cursor-pointer" id="progressBarContainer">
+            <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full w-[7%] transition-all duration-300"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2 text-xs md:text-sm">
+          <!-- Voice Test Button -->
+          <button id="voiceTestBtn" title="Test Lady's Voice Narration" class="bg-slate-800 hover:bg-slate-700 text-purple-300 px-2.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition border border-purple-800/40">
+            <svg class="w-4 h-4 text-purple-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"/></svg>
+            <span class="hidden md:inline">Test Voice</span>
+          </button>
+
+          <!-- Voice Narration Toggle (Female Voice) -->
+          <button id="voiceToggleBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition">
+            <svg id="voiceIcon" class="w-4 h-4 text-purple-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+            <span id="voiceText">Female Voice</span>
+          </button>
+
+          <!-- MP4 Generator Button -->
+          <button id="exportMp4Btn" class="bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-lg transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm3 2h6v4H7V5zm8 8v2h1v-2h-1zm-2-2H7v4h6v-4zm2 0h1V9h-1v2zm1-4V5h-1v2h1zM5 5v2H4V5h1zm0 4H4v2h1V9zm-1 4h1v2H4v-2z" clip-rule="evenodd"/></svg>
+            <span>Record / Export Video</span>
+          </button>
+
+          <!-- Auto-advance Switch -->
+          <label class="hidden lg:flex items-center space-x-1.5 cursor-pointer text-slate-400 select-none">
+            <input type="checkbox" id="autoAdvanceCheck" checked class="rounded bg-slate-800 text-indigo-600 focus:ring-0">
+            <span class="text-xs">Auto-advance</span>
+          </label>
+
+          <!-- Fullscreen Toggle -->
+          <button id="fullscreenBtn" title="Toggle Fullscreen" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-2 rounded-lg transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5-5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden Canvas used for direct high-res rendering if needed -->
+    <canvas id="exportCanvas" width="1920" height="1080" class="hidden"></canvas>
+
+  </div>
+
+  <!-- Video Export / Recording Setup Modal Dialog -->
+  <div id="exportModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-5 shadow-2xl my-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <span class="p-1.5 rounded-lg bg-rose-600/30 text-rose-400">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm3 2h6v4H7V5zm8 8v2h1v-2h-1zm-2-2H7v4h6v-4zm2 0h1V9h-1v2zm1-4V5h-1v2h1zM5 5v2H4V5h1zm0 4H4v2h1V9zm-1 4h1v2H4v-2z" clip-rule="evenodd"/></svg>
+          </span>
+          Generate 1080p Lecture Video with Lady's Narration
+        </h3>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- METHOD 1: Windows Built-In HD Screen Recording (Win + Alt + R) -->
+      <div class="p-4 bg-gradient-to-br from-indigo-950/60 to-purple-950/40 rounded-xl border border-indigo-500/40 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Method 1: Windows Native HD Recorder (100% Guaranteed Audio &amp; Video)
+          </span>
+          <span class="text-[10px] bg-emerald-950 text-emerald-300 font-semibold px-2 py-0.5 rounded border border-emerald-800">RECOMMENDED</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Windows 10 &amp; 11 have a built-in hardware MP4 recorder with perfect lady voice audio and crisp 1080p video:
+        </p>
+        <ol class="list-decimal list-inside text-xs text-slate-300 space-y-1.5 bg-slate-950/70 p-3 rounded-lg border border-slate-800">
+          <li>Click <strong class="text-white">"Launch Fullscreen &amp; Play"</strong> below.</li>
+          <li>Press <kbd class="px-1.5 py-0.5 bg-slate-800 text-amber-300 rounded font-mono text-xs border border-slate-700">Win</kbd> + <kbd class="px-1.5 py-0.5 bg-slate-800 text-amber-300 rounded font-mono text-xs border border-slate-700">Alt</kbd> + <kbd class="px-1.5 py-0.5 bg-slate-800 text-amber-300 rounded font-mono text-xs border border-slate-700">R</kbd> to begin recording.</li>
+          <li>The lecture plays all 14 slides (~8 mins) with the lady's voice.</li>
+          <li>Press <kbd class="px-1.5 py-0.5 bg-slate-800 text-amber-300 rounded font-mono text-xs border border-slate-700">Win</kbd> + <kbd class="px-1.5 py-0.5 bg-slate-800 text-amber-300 rounded font-mono text-xs border border-slate-700">Alt</kbd> + <kbd class="px-1.5 py-0.5 bg-slate-800 text-amber-300 rounded font-mono text-xs border border-slate-700">R</kbd> again to finish.</li>
+        </ol>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-[11px] text-slate-400 italic">Saved directly to your Windows <code class="text-slate-300">Videos\Captures</code> folder.</span>
+          <button id="winRecorderLaunchBtn" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition shadow flex items-center gap-1.5">
+            <span>⛶ Launch Fullscreen &amp; Play</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- METHOD 2: Direct Browser Screen & Audio Recorder -->
+      <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block">
+          Method 2: In-Browser Video Recorder (With Built-In Preview Player)
+        </span>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Record inside Chrome or Edge. When recording ends, an interactive video player will appear immediately so you can preview the video and audio before saving.
+        </p>
+
+        <!-- Audio Source Selection -->
+        <div class="space-y-2 pt-1">
+          <label class="text-xs font-semibold text-slate-300 block">Choose Audio Capture Source:</label>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-start gap-2 p-2.5 rounded-lg border border-indigo-700/60 bg-indigo-950/30 cursor-pointer text-slate-200">
+              <input type="radio" name="audioSource" value="system" checked class="mt-0.5 text-indigo-600 focus:ring-0">
+              <div>
+                <strong class="block text-indigo-300">System Audio</strong>
+                <span class="text-[11px] text-slate-400">Select "Entire Screen" &amp; check "Share system audio"</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-2 p-2.5 rounded-lg border border-slate-700 bg-slate-900/60 cursor-pointer text-slate-200">
+              <input type="radio" name="audioSource" value="mic" class="mt-0.5 text-indigo-600 focus:ring-0">
+              <div>
+                <strong class="block text-purple-300">Microphone / Speakers</strong>
+                <span class="text-[11px] text-slate-400">Captures lady's voice directly from your PC speakers</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-2.5 bg-amber-950/30 border border-amber-800/40 rounded-lg text-[11px] text-amber-200/90 space-y-1">
+          <strong>⚠️ Crucial Browser Audio Step:</strong>
+          <p>When the browser sharing window pops up: select the <strong class="text-white">"Entire Screen"</strong> tab and make sure the box <strong class="text-white">"Also share system audio"</strong> (bottom-left) is checked.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-800">
+        <button id="cancelModalBtn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 text-xs md:text-sm font-medium">Cancel</button>
+        <button id="confirmRecordBtn" class="px-5 py-2 bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white rounded-lg text-xs md:text-sm font-bold shadow-lg flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+          Start Browser Recording
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recorded Video Preview & Review Modal -->
+  <div id="reviewModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full p-6 space-y-4 shadow-2xl my-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+          <h3 class="text-lg font-bold text-white">Lecture Video Ready — Preview &amp; Save</h3>
+        </div>
+        <button id="closeReviewBtn" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <p class="text-xs text-slate-300">
+        Review your recorded lecture with the lady's voice below. You can test playback and audio directly in your browser before saving!
+      </p>
+
+      <!-- Embedded Video Preview Player -->
+      <div class="w-full aspect-16-9 bg-black rounded-xl overflow-hidden border border-slate-800 shadow-2xl relative">
+        <video id="previewVideoPlayer" controls class="w-full h-full object-contain"></video>
+      </div>
+
+      <!-- Playback & Compatibility Guide -->
+      <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2 text-xs">
+        <div class="flex items-center justify-between text-slate-300">
+          <span class="font-bold text-amber-400">💡 Windows Media Player Compatibility Tip:</span>
+        </div>
+        <p class="text-slate-300 leading-relaxed text-[11px]">
+          If the default Windows Media Player displays a black screen when opening downloaded video files, simply <strong>right-click the file ➔ "Open with" ➔ "Microsoft Edge" or "Google Chrome"</strong> (or VLC). Browsers have universal built-in decoders that play both MP4 and WebM with full visuals and sound!
+        </p>
+      </div>
+
+      <!-- Download Action Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-slate-800">
+        <button id="downloadWebmBtn" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs md:text-sm font-semibold transition border border-slate-700 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          <span>Download WebM Video (.webm)</span>
+        </button>
+        <button id="downloadMp4Btn" class="px-5 py-2 bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white rounded-lg text-xs md:text-sm font-bold transition shadow-lg flex items-center gap-2">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          <span>Download MP4 Video (.mp4)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Slide Data Structure matching the Workbook precisely
+    const slides = [
+      {
+        id: 1,
+        title: "Unit 1 – Section 1.0",
+        subtitle: "The Language of Algebra and Arithmetic Review",
+        cat: "Section 1.0: Introduction",
+        time: "0:00",
+        audioScript: "Hello everyone. Welcome to Unit 1, Section 1: The Language of Algebra and Arithmetic Review. Before we begin, remember: making mistakes is a natural part of the learning process. Take a deep breath. We will take this step by step together.",
+        render: () => `
+          <div class="text-center max-w-3xl px-6 animate-fade-in space-y-4">
+            <div class="inline-block px-4 py-1.5 bg-indigo-950/70 border border-indigo-700/60 text-indigo-300 text-xs md:text-sm rounded-full font-semibold">
+              Montana State University • M090 Introductory Algebra
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black text-white tracking-tight leading-tight">
+              The Language of Algebra &amp; Arithmetic Review
+            </h1>
+            <p class="text-xl md:text-2xl text-indigo-200 font-light">
+              Unit 1 – Section 1.0
+            </p>
+            <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 text-slate-200 text-sm md:text-base max-w-xl mx-auto leading-relaxed shadow-lg">
+              <span class="text-amber-400 font-bold block mb-1">🌿 A Mindset for Success:</span>
+              "Making mistakes is a learning process. Mathematics is simply a language, and taking it one step at a time builds true mastery."
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        title: "Why Algebra? Real-Life Connection",
+        subtitle: "Connecting Mathematics to Everyday Life",
+        cat: "Real-Life Application",
+        time: "0:30",
+        audioScript: "Let's think about it. Why do we learn algebra? Imagine a road trip right here in Montana, driving from Bozeman to Glacier National Park. If you drive at 65 miles per hour for 4 hours, how far do you travel? You use the formula Distance equals rate times time, D = rt. 65 times 4 is 260 miles. Algebra gives us generalized formulas for travel, cooking, and splitting bills so we don't have to reinvent the wheel.",
+        render: () => `
+          <div class="w-full max-w-4xl space-y-5">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white border-b border-slate-700 pb-3 flex items-center gap-2">
+              <span>Why Algebra? Real-Life Connection</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+              <div class="p-6 bg-slate-950/80 border border-slate-800 rounded-2xl space-y-3">
+                <span class="text-xs md:text-sm font-bold text-indigo-400 uppercase tracking-wider block">🚗 Montana Road Trip Example</span>
+                <p class="text-sm md:text-base text-slate-300">Driving from Bozeman to Glacier National Park at 65 mph for 4 hours:</p>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 font-mono text-base md:text-lg text-emerald-400 text-center">
+                  Distance = Rate × Time <br>
+                  <span class="text-white font-extrabold text-lg md:text-xl">D = r · t = (65)(4) = 260 miles</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-400 italic">This general formula works for any destination, speed, or road trip!</p>
+              </div>
+              <div class="p-6 bg-slate-950/80 border border-slate-800 rounded-2xl space-y-3">
+                <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider block">💡 Everyday Mathematics</span>
+                <ul class="text-xs md:text-sm text-slate-300 space-y-3">
+                  <li class="flex items-start"><span class="text-amber-400 font-bold mr-2 text-base">•</span> <span><strong>Splitting Expenses:</strong> Dividing apartment rent, groceries, or dinner among roommates using fractions.</span></li>
+                  <li class="flex items-start"><span class="text-amber-400 font-bold mr-2 text-base">•</span> <span><strong>Kitchen &amp; Baking:</strong> Scaling recipe portions up or down using fractional proportions.</span></li>
+                  <li class="flex items-start"><span class="text-amber-400 font-bold mr-2 text-base">•</span> <span><strong>Budgeting &amp; Earnings:</strong> Modeling weekly income: Hourly Wage × Hours Worked.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        title: "Key Terms in Algebra",
+        subtitle: "Workbook Page 3 Reference",
+        cat: "Concept 1: Key Terms",
+        time: "1:15",
+        audioScript: "Let's review the key terms from page 3 of our workbook. A variable is a letter representing a number whose value can change. A constant is a fixed number. When we combine them, we form an expression, like 3x + 7. The parts separated by addition or subtraction are called terms. 3 is the coefficient of x. An equation connects two expressions with an equal sign, while an inequality uses less than or greater than symbols.",
+        render: () => `
+          <div class="w-full max-w-5xl space-y-4">
+            <h2 class="text-xl md:text-2xl font-bold text-white border-b border-slate-700 pb-2">Key Terms in Algebra (Workbook Page 3)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs md:text-sm">
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Algebra</strong>
+                Branch of math using variables to represent numbers in expressions, equations, and formulas.
+              </div>
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Variable</strong>
+                A letter representing a number whose value may change (vary).
+              </div>
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Constant</strong>
+                A number whose value always stays the same (e.g., 5, -8).
+              </div>
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Expression</strong>
+                A number, variable, or combination of those (e.g., 3x + 7).
+              </div>
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Term/s</strong>
+                Parts separated by + or −. In 3x + 5, 3x and 5 are terms.
+              </div>
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Factors</strong>
+                The multipliers in a term. In 3x, 3 and x are factors.
+              </div>
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Coefficient</strong>
+                Numerical multiplier of the variable. In 7y, 7 is the coefficient.
+              </div>
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Equation</strong>
+                Two expressions connected by an equal sign (=).
+              </div>
+              <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">Inequality</strong>
+                Shows one expression is &lt;, &gt;, ≤, or ≥ another.
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        title: "The Real Number System",
+        subtitle: "Workbook Page 3 Diagram",
+        cat: "Concept 2: Real Numbers",
+        time: "2:05",
+        audioScript: "Here is the Real Number hierarchy from page 3. Counting numbers 1, 2, 3 are Natural numbers. Adding zero gives Whole numbers. Including negatives gives Integers. Any number that can be written as a fraction a over b is a Rational number. Non-repeating, non-terminating decimals like the square root of 2 or pi are Irrational.",
+        render: () => `
+          <div class="w-full max-w-4xl space-y-4">
+            <h2 class="text-xl md:text-2xl font-bold text-white border-b border-slate-700 pb-2">The Real Number System (Workbook Page 3)</h2>
+            <div class="grid grid-cols-3 gap-4 pt-1">
+              <div class="col-span-2 p-4 bg-indigo-950/30 border border-indigo-800/60 rounded-2xl space-y-3">
+                <div class="text-xs md:text-sm font-bold text-indigo-300 uppercase tracking-wide">
+                  Rational Numbers (Fractions a/b, terminating &amp; repeating decimals)
+                </div>
+                <div class="p-3 bg-slate-900/90 border border-slate-700 rounded-xl space-y-2.5">
+                  <div class="text-xs md:text-sm font-bold text-sky-300">Integers (... -3, -2, -1, 0, 1, 2, 3 ...)</div>
+                  <div class="p-3 bg-slate-950/90 border border-slate-600 rounded-lg space-y-2">
+                    <div class="text-xs md:text-sm font-bold text-emerald-300">Whole Numbers (0, 1, 2, 3 ...)</div>
+                    <div class="p-2.5 bg-emerald-950/60 border border-emerald-500/50 rounded text-center">
+                      <span class="text-xs md:text-sm font-extrabold text-emerald-200">Natural (Counting) Numbers: 1, 2, 3, 4, ...</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-span-1 p-4 bg-rose-950/30 border border-rose-800/60 rounded-2xl flex flex-col justify-center text-center space-y-3">
+                <span class="text-xs md:text-sm font-bold text-rose-300 uppercase tracking-wide">Irrational Numbers</span>
+                <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                  Decimals that never end and never repeat:
+                </p>
+                <div class="font-mono text-base md:text-lg text-amber-300 font-bold bg-slate-900/80 py-2 rounded-lg border border-rose-900/40">
+                  √2, π, √7, e
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        title: "Board Work — Problem 1",
+        subtitle: "Adding Fractions (Unlike Denominators)",
+        cat: "Practice: Problem 1",
+        time: "2:50",
+        audioScript: "Now let's turn to Board Work on page 4. Problem 1 asks us to simplify 1 over 8 plus 1 over 6 into a single fraction. To add fractions, we need a Least Common Denominator. The multiples of 8 are 8, 16, 24. Multiples of 6 are 6, 12, 18, 24. The LCD is 24. Converting both fractions, we get 3 over 24 plus 4 over 24. Adding the numerators gives 7 over 24.",
+        render: () => `
+          <div class="w-full max-w-3xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problem 1 (One Slide = One Problem)</span>
+              <span class="text-xs md:text-sm text-slate-400">Workbook Page 4</span>
+            </div>
+            <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 text-center">
+              <span class="text-slate-400 text-xs md:text-sm block mb-1">Simplify into a single fraction:</span>
+              <div class="text-4xl md:text-5xl font-serif text-white tracking-wide py-2">
+                <span class="fraction"><span class="top">1</span><span class="bottom">8</span></span>
+                <span class="mx-3 text-indigo-400">+</span>
+                <span class="fraction"><span class="top">1</span><span class="bottom">6</span></span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs md:text-sm">
+              <div class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <strong class="text-indigo-400 block mb-1 text-sm">Step 1: Find LCD</strong>
+                Multiples of 8: 8, 16, <strong>24</strong><br>
+                Multiples of 6: 6, 12, 18, <strong>24</strong><br>
+                <span class="text-emerald-400 font-bold">LCD = 24</span>
+              </div>
+              <div class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
+                <strong class="text-indigo-400 block mb-1 text-sm">Step 2: Equivalent Fractions</strong>
+                <span class="fraction"><span class="top">1 × 3</span><span class="bottom">8 × 3</span></span> = <span class="fraction"><span class="top">3</span><span class="bottom">24</span></span><br>
+                <span class="fraction"><span class="top">1 × 4</span><span class="bottom">6 × 4</span></span> = <span class="fraction"><span class="top">4</span><span class="bottom">24</span></span>
+              </div>
+              <div class="p-4 bg-slate-900 border border-slate-800 rounded-xl flex flex-col justify-center items-center text-center">
+                <strong class="text-indigo-400 block mb-1 text-sm">Step 3: Add Numerators</strong>
+                <div class="text-lg md:text-xl font-bold text-emerald-400 pt-1">
+                  <span class="fraction"><span class="top">3 + 4</span><span class="bottom">24</span></span> = 
+                  <span class="fraction"><span class="top">7</span><span class="bottom">24</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        title: "Board Work — Problem 2",
+        subtitle: "Adding Fractions (Practice)",
+        cat: "Practice: Problem 2",
+        time: "3:35",
+        audioScript: "Now look at Problem 2: 3 over 5 plus 1 over 4. You can pause this video and try it by yourself! Let's think about it together now. 5 and 4 share no common factors, so their LCD is 5 times 4, which is 20. Multiply 3 over 5 by 4 over 4 to get 12 over 20, and 1 over 4 by 5 over 5 to get 5 over 20. 12 plus 5 is 17. The answer is 17 over 20.",
+        render: () => `
+          <div class="w-full max-w-3xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problem 2 (One Slide = One Problem)</span>
+              <span class="text-xs md:text-sm text-amber-400 font-semibold bg-amber-950/60 px-3 py-1 rounded-full border border-amber-800">Pause &amp; Try It By Yourself!</span>
+            </div>
+            <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 text-center">
+              <span class="text-slate-400 text-xs md:text-sm block mb-1">Simplify into a single fraction:</span>
+              <div class="text-4xl md:text-5xl font-serif text-white tracking-wide py-2">
+                <span class="fraction"><span class="top">3</span><span class="bottom">5</span></span>
+                <span class="mx-3 text-indigo-400">+</span>
+                <span class="fraction"><span class="top">1</span><span class="bottom">4</span></span>
+              </div>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 text-xs md:text-sm">
+              <div class="flex items-center text-slate-200">
+                <span class="w-7 h-7 rounded-full bg-indigo-900 text-indigo-200 flex items-center justify-center mr-3 font-bold shrink-0">1</span>
+                <span><strong>Find Common Denominator:</strong> 5 and 4 share no common factors &nbsp;⇒&nbsp; LCD = 5 × 4 = <strong>20</strong>.</span>
+              </div>
+              <div class="flex items-center text-slate-200">
+                <span class="w-7 h-7 rounded-full bg-indigo-900 text-indigo-200 flex items-center justify-center mr-3 font-bold shrink-0">2</span>
+                <span><strong>Convert to Denominator 20:</strong> &nbsp;
+                  <span class="fraction"><span class="top">3 × 4</span><span class="bottom">5 × 4</span></span> = <span class="fraction"><span class="top">12</span><span class="bottom">20</span></span>
+                  &nbsp;&nbsp;and&nbsp;&nbsp;
+                  <span class="fraction"><span class="top">1 × 5</span><span class="bottom">4 × 5</span></span> = <span class="fraction"><span class="top">5</span><span class="bottom">20</span></span>.
+                </span>
+              </div>
+              <div class="flex items-center text-slate-200">
+                <span class="w-7 h-7 rounded-full bg-indigo-900 text-indigo-200 flex items-center justify-center mr-3 font-bold shrink-0">3</span>
+                <span><strong>Add Numerators:</strong> &nbsp;
+                  <span class="fraction"><span class="top">12 + 5</span><span class="bottom">20</span></span> = 
+                  <span class="text-emerald-400 font-bold text-base md:text-lg ml-1 fraction"><span class="top">17</span><span class="bottom">20</span></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        title: "Board Work — Problem 5",
+        subtitle: "Multiplying Fractions",
+        cat: "Practice: Problem 5",
+        time: "4:20",
+        audioScript: "Next is Problem 5: 1 over 9 times 1 over 6. Notice that when multiplying fractions, you do not need a common denominator! You multiply straight across: numerator times numerator, and denominator times denominator. 1 times 1 is 1. 9 times 6 is 54. So our result is 1 over 54.",
+        render: () => `
+          <div class="w-full max-w-3xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problem 5 (One Slide = One Problem)</span>
+              <span class="text-xs md:text-sm text-slate-400">Concept: Fraction Multiplication</span>
+            </div>
+            <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 text-center">
+              <span class="text-slate-400 text-xs md:text-sm block mb-1">Simplify into a single fraction:</span>
+              <div class="text-4xl md:text-5xl font-serif text-white tracking-wide py-2">
+                <span class="fraction"><span class="top">1</span><span class="bottom">9</span></span>
+                <span class="mx-3 text-indigo-400">·</span>
+                <span class="fraction"><span class="top">1</span><span class="bottom">6</span></span>
+              </div>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 text-xs md:text-sm">
+              <div class="p-3 bg-indigo-950/40 border border-indigo-800/50 rounded-xl text-indigo-200">
+                💡 <strong>Multiplication Rule:</strong> Multiply straight across (numerators together, denominators together). <em>No common denominator required!</em>
+              </div>
+              <div class="font-mono text-center text-sm md:text-base space-y-2 text-slate-200 py-2">
+                <div>Numerator Product: 1 × 1 = <strong>1</strong></div>
+                <div>Denominator Product: 9 × 6 = <strong>54</strong></div>
+                <div class="text-emerald-400 font-extrabold text-xl pt-2">
+                  Result: <span class="fraction"><span class="top">1</span><span class="bottom">54</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        title: "Board Work — Problem 6",
+        subtitle: "Whole Number Multiplied by a Fraction",
+        cat: "Practice: Problem 6",
+        time: "5:00",
+        audioScript: "Let's look at Problem 6: 4 times 6 over 7. What do we do with a whole number? Let's think about it. Any whole number can be written over 1, so 4 is 4 over 1. Now multiply straight across: 4 times 6 is 24, and 1 times 7 is 7. As a single fraction, that is 24 over 7.",
+        render: () => `
+          <div class="w-full max-w-3xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problem 6 (One Slide = One Problem)</span>
+              <span class="text-xs md:text-sm text-slate-400">Workbook Page 4</span>
+            </div>
+            <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 text-center">
+              <span class="text-slate-400 text-xs md:text-sm block mb-1">Simplify into a single fraction:</span>
+              <div class="text-4xl md:text-5xl font-serif text-white tracking-wide py-2">
+                (4) ( <span class="fraction"><span class="top">6</span><span class="bottom">7</span></span> )
+              </div>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 text-xs md:text-sm">
+              <p class="text-slate-300">
+                <strong>Helpful Strategy:</strong> Any integer can be represented as a fraction over 1: &nbsp;<strong>4 = <sup>4</sup>&frasl;<sub>1</sub></strong>
+              </p>
+              <div class="font-mono text-center text-base md:text-lg py-3 bg-slate-950 rounded-xl border border-slate-800 text-slate-200">
+                <span class="fraction"><span class="top">4</span><span class="bottom">1</span></span> · 
+                <span class="fraction"><span class="top">6</span><span class="bottom">7</span></span> = 
+                <span class="fraction"><span class="top">4 × 6</span><span class="bottom">1 × 7</span></span> = 
+                <span class="text-emerald-400 font-extrabold text-xl ml-2 fraction"><span class="top">24</span><span class="bottom">7</span></span>
+              </div>
+              <p class="text-slate-400 italic text-center">24 and 7 share no common factors, so this is in simplest fraction form.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 9,
+        title: "Board Work — Problem 7",
+        subtitle: "Dividing Fractions (Multiply by Reciprocal)",
+        cat: "Practice: Problem 7",
+        time: "5:40",
+        audioScript: "In Problem 7, we divide fractions: 3 over 8 divided by one over sixteenth. To divide by a fraction, we multiply by its reciprocal: keep the first fraction, change division to multiplication, and flip the second fraction to 16 over 1. Notice that 16 divided by 8 simplifies to 2. 3 times 2 gives the integer 6.",
+        render: () => `
+          <div class="w-full max-w-3xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problem 7 (One Slide = One Problem)</span>
+              <span class="text-xs md:text-sm text-slate-400">Concept: Fraction Division</span>
+            </div>
+            <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 text-center">
+              <span class="text-slate-400 text-xs md:text-sm block mb-1">Simplify into a single fraction or integer value:</span>
+              <div class="text-4xl md:text-5xl font-serif text-white tracking-wide py-2">
+                <span class="fraction"><span class="top">3</span><span class="bottom">8</span></span>
+                <span class="mx-3 text-indigo-400">÷</span>
+                <span class="fraction"><span class="top">1</span><span class="bottom">16</span></span>
+              </div>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 text-xs md:text-sm">
+              <div class="p-3 bg-indigo-950/40 border border-indigo-800/40 rounded-xl text-indigo-300">
+                🔄 <strong>Division Rule:</strong> Multiply by the reciprocal (Keep, Change, Flip).
+              </div>
+              <div class="font-mono text-center text-base md:text-lg py-3 bg-slate-950 rounded-xl text-slate-200">
+                <span class="fraction"><span class="top">3</span><span class="bottom">8</span></span> · 
+                <span class="fraction"><span class="top">16</span><span class="bottom">1</span></span> = 
+                <span class="fraction"><span class="top">3 · 16</span><span class="bottom">8</span></span> = 
+                3 · 2 = <span class="text-emerald-400 font-extrabold text-2xl ml-2">6</span>
+              </div>
+              <p class="text-slate-400 text-center">The expression simplifies into a clean integer value: <strong>6</strong>.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 10,
+        title: "Board Work — Problem 8",
+        subtitle: "Complex Fraction (Prime Factorization Method)",
+        cat: "Practice: Problem 8",
+        time: "6:20",
+        audioScript: "Here is Problem 8: 5 over 8 divided by 3 over 4. Remember, the main fraction bar simply means division. You can pause this video and try it by yourself! Let's think about it together now. First, rewrite as multiplication by the reciprocal: 5 over 8 times 4 over 3. Now let's simplify using the prime factorization method! We break down every composite number into prime factors: 4 factors into 2 times 2, and 8 factors into 2 times 2 times 2. Expanding the fraction gives 5 times 2 times 2 over 2 times 2 times 2 times 3. We cancel the two pairs of common twos, leaving 5 in the numerator and 2 times 3 in the denominator. Our final answer is 5 over 6.",
+        render: () => `
+          <div class="w-full max-w-4xl space-y-3.5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-1.5">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problem 8 (Prime Factorization Method)</span>
+              <span class="text-xs md:text-sm text-amber-400 font-semibold bg-amber-950/60 px-3 py-0.5 rounded-full border border-amber-800">Pause &amp; Try It By Yourself!</span>
+            </div>
+            
+            <!-- Compact Problem Box -->
+            <div class="bg-slate-950/80 py-2 px-4 rounded-xl border border-slate-800 flex items-center justify-center gap-4">
+              <span class="text-slate-400 text-xs md:text-sm font-medium">Simplify Complex Fraction:</span>
+              <div class="text-xl md:text-2xl font-serif text-white tracking-wide flex items-center">
+                <div class="flex flex-col items-center">
+                  <span class="fraction"><span class="top">5</span><span class="bottom">8</span></span>
+                  <div class="w-14 h-0.5 bg-amber-400 my-0.5 rounded"></div>
+                  <span class="fraction"><span class="top">3</span><span class="bottom">4</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Three Balanced Step Windows (Window 3 Prominently Sized with Final Answer) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 text-xs md:text-sm w-full">
+              
+              <!-- Window 1: Step 1 -->
+              <div class="p-3.5 bg-slate-900/90 border border-slate-800 rounded-xl flex flex-col justify-between space-y-2 shadow">
+                <div>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="w-5 h-5 rounded-full bg-indigo-900 text-indigo-200 text-xs flex items-center justify-center font-bold">1</span>
+                    <strong class="text-indigo-400 text-sm">Reciprocal</strong>
+                  </div>
+                  <p class="text-slate-300 text-xs leading-relaxed">Multiply by reciprocal of denominator:</p>
+                </div>
+                <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800/80 text-center font-mono text-xs md:text-sm text-slate-100">
+                  <span class="fraction"><span class="top">5</span><span class="bottom">8</span></span> ÷ 
+                  <span class="fraction"><span class="top">3</span><span class="bottom">4</span></span> = 
+                  <span class="text-amber-300 font-bold fraction"><span class="top">5</span><span class="bottom">8</span></span> · 
+                  <span class="text-amber-300 font-bold fraction"><span class="top">4</span><span class="bottom">3</span></span>
+                </div>
+              </div>
+
+              <!-- Window 2: Step 2 -->
+              <div class="p-3.5 bg-slate-900/90 border border-slate-800 rounded-xl flex flex-col justify-between space-y-2 shadow">
+                <div>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="w-5 h-5 rounded-full bg-indigo-900 text-indigo-200 text-xs flex items-center justify-center font-bold">2</span>
+                    <strong class="text-indigo-400 text-sm">Prime Factorize</strong>
+                  </div>
+                  <p class="text-slate-300 text-xs leading-relaxed">Break composite numbers down:</p>
+                </div>
+                <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800/80 font-mono text-xs text-slate-200 space-y-1">
+                  <div>• <strong>4</strong> = 2 · 2</div>
+                  <div>• <strong>8</strong> = 2 · 2 · 2</div>
+                  <div class="text-[11px] text-slate-400 italic">(5 &amp; 3 are prime)</div>
+                </div>
+              </div>
+
+              <!-- Window 3: Step 3 & Final Answer (Prominently Highlighted!) -->
+              <div class="p-3.5 bg-slate-900/95 border-2 border-emerald-500/70 rounded-xl flex flex-col justify-between space-y-2 shadow-xl bg-gradient-to-b from-slate-900 to-emerald-950/30">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-5 h-5 rounded-full bg-emerald-800 text-emerald-200 text-xs flex items-center justify-center font-bold">3</span>
+                      <strong class="text-emerald-400 text-sm">Cancel &amp; Answer</strong>
+                    </div>
+                    <span class="text-[10px] bg-emerald-950 border border-emerald-700/60 text-emerald-300 px-1.5 py-0.5 rounded font-mono">Final</span>
+                  </div>
+                  <div class="text-center font-mono text-xs py-1 text-slate-200">
+                    <span class="fraction"><span class="top">5 · <span class="line-through text-rose-400">2</span> · <span class="line-through text-rose-400">2</span></span><span class="bottom"><span class="line-through text-rose-400">2</span> · <span class="line-through text-rose-400">2</span> · 2 · 3</span></span> = 
+                    <span class="fraction"><span class="top">5</span><span class="bottom">2 · 3</span></span>
+                  </div>
+                </div>
+                <div class="p-2 bg-slate-950 rounded-lg border border-emerald-800/60 text-center font-mono">
+                  <span class="text-[11px] text-slate-400 block">Final Answer:</span>
+                  <div class="text-2xl font-black text-emerald-400 flex items-center justify-center py-0.5">
+                    <span class="fraction"><span class="top">5</span><span class="bottom">6</span></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 11,
+        title: "Board Work — Problems 11 & 12",
+        subtitle: "Division Involving Zero (Undefined vs. Zero)",
+        cat: "Practice: Problems 11 & 12",
+        time: "7:00",
+        audioScript: "Problems 11 and 12 are critical: 16 divided by 0 versus 0 divided by 16. Division by zero is undefined because no number times zero can give 16. But zero divided by any non-zero number is 0. A quick memory trick: zero under the line spells N-O, No! Zero on top spells O-K, equals zero.",
+        render: () => `
+          <div class="w-full max-w-4xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problems 11 &amp; 12 (Division With Zero)</span>
+              <span class="text-xs md:text-sm text-rose-400 font-semibold bg-rose-950/60 px-3 py-0.5 rounded-full border border-rose-800">Critical Concept!</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Problem 11 -->
+              <div class="p-6 bg-slate-950 border border-rose-900/60 rounded-2xl text-center space-y-3">
+                <span class="text-xs md:text-sm font-bold text-slate-400">Problem 11:</span>
+                <div class="text-4xl md:text-5xl font-serif text-white py-2">
+                  <span class="fraction"><span class="top">16</span><span class="bottom">0</span></span>
+                </div>
+                <div class="text-rose-400 font-extrabold text-lg md:text-xl tracking-wider">UNDEFINED</div>
+                <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                  Division by zero cannot produce any real number (no number multiplied by 0 equals 16).
+                </p>
+                <div class="text-xs md:text-sm font-mono text-amber-400 bg-slate-900 py-2 rounded-lg border border-slate-800">
+                  Memory Trick: <span class="fraction"><span class="top">N</span><span class="bottom">O</span></span> = NO (Undefined)
+                </div>
+              </div>
+              <!-- Problem 12 -->
+              <div class="p-6 bg-slate-950 border border-emerald-900/60 rounded-2xl text-center space-y-3">
+                <span class="text-xs md:text-sm font-bold text-slate-400">Problem 12:</span>
+                <div class="text-4xl md:text-5xl font-serif text-white py-2">
+                  <span class="fraction"><span class="top">0</span><span class="bottom">16</span></span>
+                </div>
+                <div class="text-emerald-400 font-extrabold text-lg md:text-xl tracking-wider">0 (ZERO)</div>
+                <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                  Zero divided by any non-zero number is always 0 (because 0 × 16 = 0).
+                </p>
+                <div class="text-xs md:text-sm font-mono text-emerald-400 bg-slate-900 py-2 rounded-lg border border-slate-800">
+                  Memory Trick: <span class="fraction"><span class="top">O</span><span class="bottom">K</span></span> = OK (Equals 0)
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 12,
+        title: "Board Work — Problem 13",
+        subtitle: "Order of Operations (Left to Right)",
+        cat: "Practice: Problem 13",
+        time: "7:45",
+        audioScript: "Let's examine Problem 13: 24 divided by 4 times 2. A common misconception in PEMDAS is thinking multiplication comes before division. But multiplication and division have equal rank! We must work strictly left to right. 24 divided by 4 is 6. Then 6 times 2 is 12. Never do 4 times 2 first!",
+        render: () => `
+          <div class="w-full max-w-3xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problem 13 (One Slide = One Problem)</span>
+              <span class="text-xs md:text-sm text-indigo-400 font-semibold">Order of Operations (PEMDAS)</span>
+            </div>
+            <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 text-center">
+              <span class="text-slate-400 text-xs md:text-sm block mb-1">Simplify into a single integer:</span>
+              <div class="text-4xl md:text-5xl font-mono text-white tracking-widest py-2">
+                24 ÷ 4 · 2
+              </div>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 text-xs md:text-sm">
+              <div class="p-3 bg-amber-950/40 border border-amber-800/50 text-amber-200 rounded-xl">
+                ⚠️ <strong>Precedence Rule:</strong> Multiplication &amp; Division share <strong>equal priority</strong>. You must evaluate strictly from <strong>LEFT TO RIGHT</strong>!
+              </div>
+              <div class="space-y-2 font-mono text-slate-200 pt-1">
+                <div class="flex justify-between bg-slate-950 p-3 rounded-lg border border-slate-800">
+                  <span>Step 1 (First operation from left): 24 ÷ 4</span>
+                  <span class="text-emerald-400 font-bold text-base">= 6</span>
+                </div>
+                <div class="flex justify-between bg-slate-950 p-3 rounded-lg border border-slate-800">
+                  <span>Step 2 (Next operation): 6 · 2</span>
+                  <span class="text-emerald-400 font-extrabold text-lg">= 12</span>
+                </div>
+              </div>
+              <div class="text-xs md:text-sm text-rose-300 italic pt-1 text-center">
+                Common pitfall: Multiplying 4 · 2 = 8 first gives 24 ÷ 8 = 3. That violates the left-to-right rule!
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 13,
+        title: "Board Work — Problem 14",
+        subtitle: "Order of Operations (Addition & Subtraction)",
+        cat: "Practice: Problem 14",
+        time: "8:15",
+        audioScript: "Similarly, in Problem 14: 17 minus 5 plus 8. Addition and subtraction also have equal priority and must be done left to right. 17 minus 5 is 12. Then 12 plus 8 is 20. If you added 5 and 8 first, you would get the wrong answer. Left to right ensures success every time.",
+        render: () => `
+          <div class="w-full max-w-3xl space-y-5">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span class="text-xs md:text-sm font-bold text-amber-400 uppercase tracking-wider">Board Work: Problem 14 (One Slide = One Problem)</span>
+              <span class="text-xs md:text-sm text-indigo-400 font-semibold">Order of Operations</span>
+            </div>
+            <div class="bg-slate-950/90 p-5 rounded-2xl border border-slate-800 text-center">
+              <span class="text-slate-400 text-xs md:text-sm block mb-1">Simplify into a single integer:</span>
+              <div class="text-4xl md:text-5xl font-mono text-white tracking-widest py-2">
+                17 − 5 + 8
+              </div>
+            </div>
+            <div class="p-5 bg-slate-900 border border-slate-800 rounded-2xl space-y-3 text-xs md:text-sm">
+              <div class="p-3 bg-indigo-950/40 border border-indigo-800/40 text-indigo-200 rounded-xl">
+                💡 <strong>Precedence Rule:</strong> Addition &amp; Subtraction have equal rank. Always evaluate from <strong>LEFT TO RIGHT</strong>.
+              </div>
+              <div class="space-y-2 font-mono text-slate-200 pt-1">
+                <div class="flex justify-between bg-slate-950 p-3 rounded-lg border border-slate-800">
+                  <span>Step 1: 17 − 5</span>
+                  <span class="text-emerald-400 font-bold text-base">= 12</span>
+                </div>
+                <div class="flex justify-between bg-slate-950 p-3 rounded-lg border border-slate-800">
+                  <span>Step 2: 12 + 8</span>
+                  <span class="text-emerald-400 font-extrabold text-lg">= 20</span>
+                </div>
+              </div>
+              <div class="text-xs md:text-sm text-slate-400 text-center pt-1">
+                Final Simplified Value: <strong class="text-emerald-400 text-lg">20</strong>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 14,
+        title: "Section 1.0 Summary & Next Steps",
+        subtitle: "Congratulations on Completing Lesson 1!",
+        cat: "Section 1.0 Complete",
+        time: "8:45",
+        audioScript: "Great job today, everyone! You now have the fundamental algebraic vocabulary and arithmetic skills. Remember: making mistakes is how we learn and grow. Be proud of taking this first step, and I look forward to seeing you in Section 1.1.",
+        render: () => `
+          <div class="text-center max-w-3xl px-6 space-y-5">
+            <div class="w-16 h-16 bg-emerald-900/60 border border-emerald-500/50 rounded-full flex items-center justify-center mx-auto text-emerald-400 shadow-lg">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-white">Section 1.0 Complete!</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left text-xs md:text-sm max-w-xl mx-auto">
+              <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+                <strong class="text-indigo-400 block mb-1 text-sm md:text-base">What You Mastered:</strong>
+                <ul class="text-slate-300 space-y-1">
+                  <li>• Key algebraic terms &amp; definitions</li>
+                  <li>• Real Number System classifications</li>
+                  <li>• Fraction addition, subtraction, division</li>
+                  <li>• Zero rules &amp; left-to-right PEMDAS</li>
+                </ul>
+              </div>
+              <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-1.5">
+                <strong class="text-amber-400 block mb-1 text-sm md:text-base">Coming Up Next:</strong>
+                <p class="text-slate-300">
+                  <strong>Section 1.1:</strong> Evaluating and Translating Algebraic Expressions.
+                </p>
+                <p class="text-slate-400 text-xs mt-2 italic">
+                  Keep your notes packet ready!
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+    let isPlaying = false;
+    let voiceEnabled = true;
+    let timer = null;
+    let selectedFemaleVoice = null;
+
+    // Recording State
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recStartTime = null;
+    let recInterval = null;
+    let isRecording = false;
+
+    const slideContent = document.getElementById('slideContent');
+    const captionText = document.getElementById('captionText');
+    const slideIndicator = document.getElementById('slideIndicator');
+    const slideCategory = document.getElementById('slideCategory');
+    const progressBar = document.getElementById('progressBar');
+    const playBtn = document.getElementById('playBtn');
+    const playBtnText = document.getElementById('playBtnText');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const voiceToggleBtn = document.getElementById('voiceToggleBtn');
+    const voiceText = document.getElementById('voiceText');
+    const voiceIcon = document.getElementById('voiceIcon');
+    const autoAdvanceCheck = document.getElementById('autoAdvanceCheck');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const videoContainer = document.getElementById('videoContainer');
+    const exportMp4Btn = document.getElementById('exportMp4Btn');
+    const exportModal = document.getElementById('exportModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const confirmRecordBtn = document.getElementById('confirmRecordBtn');
+    const recordingBanner = document.getElementById('recordingBanner');
+    const recTimer = document.getElementById('recTimer');
+    const stopRecBtn = document.getElementById('stopRecBtn');
+
+    // Select Lady's (Female) Voice
+    function chooseFemaleVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      const femaleKeywords = [
+        'zira', 'samantha', 'victoria', 'karen', 'jenny', 'aria', 'female',
+        'catherine', 'hazel', 'susan', 'helena', 'linda', 'eva', 'google us english'
+      ];
+
+      for (let kw of femaleKeywords) {
+        const found = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes(kw));
+        if (found) return found;
+      }
+
+      const nonMale = voices.find(v => v.lang.startsWith('en') && !/david|mark|george|guy|male|james|richard|daniel/i.test(v.name));
+      if (nonMale) return nonMale;
+
+      return voices.find(v => v.lang.startsWith('en')) || voices[0];
+    }
+
+    function initVoice() {
+      selectedFemaleVoice = chooseFemaleVoice();
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        initVoice();
+      };
+      initVoice();
+    }
+
+    function renderSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      currentSlide = index;
+      const slide = slides[index];
+      
+      slideContent.innerHTML = slide.render();
+      slideCategory.innerText = slide.cat;
+      captionText.innerText = `"${slide.audioScript}"`;
+      slideIndicator.innerText = `Slide ${slide.id} / ${slides.length} • ${slide.time}`;
+      progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+
+      if (isPlaying && voiceEnabled) {
+        speakNarration(slide.audioScript);
+      }
+    }
+
+    let l1SpeechTimer = null;
+    function speakNarration(text) {
+      if (!('speechSynthesis' in window)) return;
+      if (l1SpeechTimer) clearTimeout(l1SpeechTimer);
+      window.speechSynthesis.cancel();
+      
+      l1SpeechTimer = setTimeout(() => {
+        if (!selectedFemaleVoice) {
+          selectedFemaleVoice = chooseFemaleVoice();
+        }
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        if (selectedFemaleVoice) {
+          utterance.voice = selectedFemaleVoice;
+        }
+        utterance.pitch = 1.15; // Lady's voice pitch
+        utterance.rate = 1.0;
+      
+      utterance.onend = () => {
+        if (isPlaying && autoAdvanceCheck.checked) {
+          if (currentSlide < slides.length - 1) {
+            timer = setTimeout(() => {
+              goToSlide(currentSlide + 1);
+            }, 1200);
+          } else {
+            pauseVideo();
+            if (isRecording) {
+              setTimeout(() => stopRecording(), 2000);
+            }
+          }
+        }
+      };
+
+      utterance.onerror = (e) => {
+        console.warn("Speech error:", e);
+      };
+
+      window.speechSynthesis.speak(utterance);
+      }, 60);
+    }
+
+    function playVideo() {
+      isPlaying = true;
+      playIcon.classList.add('hidden');
+      pauseIcon.classList.remove('hidden');
+      playBtnText.innerText = "Pause";
+      if (voiceEnabled) {
+        speakNarration(slides[currentSlide].audioScript);
+      } else if (autoAdvanceCheck.checked) {
+        timer = setTimeout(() => {
+          if (currentSlide < slides.length - 1) {
+            goToSlide(currentSlide + 1);
+          } else {
+            pauseVideo();
+            if (isRecording) stopRecording();
+          }
+        }, 5500);
+      }
+    }
+
+    function pauseVideo() {
+      isPlaying = false;
+      playIcon.classList.remove('hidden');
+      pauseIcon.classList.add('hidden');
+      playBtnText.innerText = "Play Lecture";
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (timer) clearTimeout(timer);
+    }
+
+    function goToSlide(index) {
+      if (timer) clearTimeout(timer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      renderSlide(index);
+      if (isPlaying && voiceEnabled) {
+        speakNarration(slides[index].audioScript);
+      }
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        pauseVideo();
+      } else {
+        playVideo();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+    });
+
+    voiceToggleBtn.addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      if (voiceEnabled) {
+        voiceText.innerText = "Female Voice";
+        voiceIcon.classList.remove('text-slate-500');
+        voiceIcon.classList.add('text-purple-400');
+        if (isPlaying) speakNarration(slides[currentSlide].audioScript);
+      } else {
+        voiceText.innerText = "Voice: OFF";
+        voiceIcon.classList.remove('text-purple-400');
+        voiceIcon.classList.add('text-slate-500');
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        videoContainer.requestFullscreen().catch(err => console.log(err));
+      } else {
+        document.exitFullscreen().catch(err => console.log(err));
+      }
+    });
+
+    // Voice Test Button
+    const voiceTestBtn = document.getElementById('voiceTestBtn');
+    if (voiceTestBtn) {
+      voiceTestBtn.addEventListener('click', () => {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const testMsg = new SpeechSynthesisUtterance("Hello everyone. Welcome to Introductory Algebra. This is the lecturer voice for Unit 1, Section 1.");
+          if (!selectedFemaleVoice) selectedFemaleVoice = chooseFemaleVoice();
+          if (selectedFemaleVoice) testMsg.voice = selectedFemaleVoice;
+          testMsg.pitch = 1.15;
+          testMsg.rate = 1.0;
+          window.speechSynthesis.speak(testMsg);
+        }
+      });
+    }
+
+    // Windows Native Recorder Launcher
+    const winRecorderLaunchBtn = document.getElementById('winRecorderLaunchBtn');
+    if (winRecorderLaunchBtn) {
+      winRecorderLaunchBtn.addEventListener('click', () => {
+        exportModal.classList.add('hidden');
+        if (!document.fullscreenElement) {
+          videoContainer.requestFullscreen().catch(err => console.log(err));
+        }
+        goToSlide(0);
+        voiceEnabled = true;
+        autoAdvanceCheck.checked = true;
+        captionText.innerText = "Get ready: Press [Win + Alt + R] now! Lecture starts in 3 seconds...";
+        setTimeout(() => {
+          playVideo();
+        }, 3000);
+      });
+    }
+
+    // Review Modal Elements
+    const reviewModal = document.getElementById('reviewModal');
+    const closeReviewBtn = document.getElementById('closeReviewBtn');
+    const previewVideoPlayer = document.getElementById('previewVideoPlayer');
+    const downloadMp4Btn = document.getElementById('downloadMp4Btn');
+    const downloadWebmBtn = document.getElementById('downloadWebmBtn');
+    let lastRecordedBlob = null;
+    let lastMimeType = '';
+
+    if (closeReviewBtn) {
+      closeReviewBtn.onclick = () => {
+        reviewModal.classList.add('hidden');
+        if (previewVideoPlayer) previewVideoPlayer.pause();
+      };
+    }
+
+    function triggerDownload(blob, extension) {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.style.display = 'none';
+      a.href = url;
+      a.download = `Lecture video1-Unit1-Section1-The Language of Algebra and Arithmetic Review.${extension}`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+      }, 200);
+    }
+
+    if (downloadMp4Btn) {
+      downloadMp4Btn.onclick = () => {
+        triggerDownload(lastRecordedBlob, 'mp4');
+      };
+    }
+
+    if (downloadWebmBtn) {
+      downloadWebmBtn.onclick = () => {
+        triggerDownload(lastRecordedBlob, 'webm');
+      };
+    }
+
+    // Modal controls
+    exportMp4Btn.onclick = () => exportModal.classList.remove('hidden');
+    closeModalBtn.onclick = () => exportModal.classList.add('hidden');
+    cancelModalBtn.onclick = () => exportModal.classList.add('hidden');
+
+    // Advanced MediaRecorder Implementation
+    let activeStream = null;
+    let audioContext = null;
+
+    async function startRecording() {
+      exportModal.classList.add('hidden');
+      const selectedAudioSource = document.querySelector('input[name="audioSource"]:checked')?.value || 'system';
+
+      try {
+        let displayStream = null;
+        let finalStream = null;
+
+        // Request display video
+        if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+          displayStream = await navigator.mediaDevices.getDisplayMedia({
+            video: {
+              width: { ideal: 1920 },
+              height: { ideal: 1080 },
+              frameRate: { ideal: 30 }
+            },
+            audio: selectedAudioSource === 'system' ? true : false,
+            preferCurrentTab: false
+          });
+        }
+
+        if (!displayStream) {
+          alert("Screen capture was not granted.");
+          return;
+        }
+
+        // Set up Web Audio pipeline to guarantee active audio frames
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioContext = new AudioContextClass();
+            const dest = audioContext.createMediaStreamDestination();
+
+            // Inaudible keep-alive oscillator (30Hz at near-zero volume) to keep encoder clock alive
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.frequency.setValueAtTime(30, audioContext.currentTime);
+            gain.gain.setValueAtTime(0.001, audioContext.currentTime);
+            osc.connect(gain);
+            gain.connect(dest);
+            osc.start();
+
+            // If mic audio was chosen, merge mic audio stream
+            if (selectedAudioSource === 'mic' && navigator.mediaDevices.getUserMedia) {
+              try {
+                const micStream = await navigator.mediaDevices.getUserMedia({
+                  audio: {
+                    echoCancellation: true,
+                    noiseSuppression: true,
+                    autoGainControl: true
+                  }
+                });
+                const micSource = audioContext.createMediaStreamSource(micStream);
+                micSource.connect(dest);
+                // Mute display tracks to prevent computer speakers echoing back into mic
+                displayStream.getAudioTracks().forEach(t => t.enabled = false);
+              } catch (micErr) {
+                console.warn("Microphone access not granted, continuing with system/synthetic audio", micErr);
+              }
+            } else if (displayStream.getAudioTracks().length > 0) {
+              try {
+                const sysSource = audioContext.createMediaStreamSource(new MediaStream(displayStream.getAudioTracks()));
+                sysSource.connect(dest);
+              } catch (sysErr) {
+                console.warn("Could not pipe display audio through AudioContext", sysErr);
+              }
+            }
+
+            // Create combined MediaStream
+            const tracks = [...displayStream.getVideoTracks(), ...dest.stream.getAudioTracks()];
+            finalStream = new MediaStream(tracks);
+          }
+        } catch (audioErr) {
+          console.warn("AudioContext setup error:", audioErr);
+        }
+
+        if (!finalStream) {
+          finalStream = displayStream;
+        }
+        activeStream = finalStream;
+
+        // Determine best supported MP4 / WebM container
+        let mimeType = 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"';
+        if (!MediaRecorder.isTypeSupported(mimeType)) {
+          if (MediaRecorder.isTypeSupported('video/mp4')) {
+            mimeType = 'video/mp4';
+          } else if (MediaRecorder.isTypeSupported('video/webm; codecs=vp9,opus')) {
+            mimeType = 'video/webm; codecs=vp9,opus';
+          } else {
+            mimeType = 'video/webm';
+          }
+        }
+        lastMimeType = mimeType;
+
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(finalStream, {
+          mimeType: mimeType,
+          videoBitsPerSecond: 6000000 // 6 Mbps HD
+        });
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            recordedChunks.push(e.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          clearInterval(recInterval);
+          recordingBanner.classList.add('hidden');
+          isRecording = false;
+
+          // Stop all stream tracks
+          if (activeStream) {
+            activeStream.getTracks().forEach(track => track.stop());
+          }
+          if (displayStream) {
+            displayStream.getTracks().forEach(track => track.stop());
+          }
+          if (audioContext && audioContext.state !== 'closed') {
+            audioContext.close().catch(() => {});
+          }
+
+          const blob = new Blob(recordedChunks, { type: lastMimeType });
+          lastRecordedBlob = blob;
+
+          // Launch Interactive Review Modal
+          const previewUrl = URL.createObjectURL(blob);
+          if (previewVideoPlayer) {
+            previewVideoPlayer.src = previewUrl;
+            previewVideoPlayer.load();
+          }
+          reviewModal.classList.remove('hidden');
+
+          // Trigger automatic MP4 download backup
+          triggerDownload(blob, 'mp4');
+        };
+
+        // Listen for user clicking the browser native "Stop sharing" button
+        displayStream.getVideoTracks()[0].onended = () => {
+          if (isRecording) stopRecording();
+        };
+
+        // Start Recording
+        mediaRecorder.start(1000);
+        isRecording = true;
+        recStartTime = Date.now();
+        recordingBanner.classList.remove('hidden');
+
+        recInterval = setInterval(() => {
+          const elapsed = Math.floor((Date.now() - recStartTime) / 1000);
+          const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+          const secs = String(elapsed % 60).padStart(2, '0');
+          recTimer.innerText = `${mins}:${secs}`;
+        }, 1000);
+
+        // Go to slide 0, enable voice and start auto-lecture
+        goToSlide(0);
+        voiceEnabled = true;
+        autoAdvanceCheck.checked = true;
+        playVideo();
+
+      } catch (err) {
+        console.error("Recording error:", err);
+        if (err.name !== 'NotAllowedError') {
+          alert("Could not start recording: " + err.message);
+        }
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      pauseVideo();
+    }
+
+    confirmRecordBtn.onclick = startRecording;
+    stopRecBtn.onclick = stopRecording;
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (currentSlide > 0) goToSlide(currentSlide - 1);
+      }
+    });
+
+    // Initial render
+    renderSlide(0);
+  </script>
+</body>
+</html>
